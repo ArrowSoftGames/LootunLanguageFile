@@ -1,0 +1,1 @@
+enchant_lordsEmbrace_desc=When targeted by an attack gain {0} Resistance to each Damage Type of the attack. This effect is overwritten each time you are targeted.
