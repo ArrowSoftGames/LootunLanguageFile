@@ -1,0 +1,8 @@
+amuletOfExpulsion=Amulet of Expulsion
+alchemistsCharm=Alchemist's Charm
+achEndlessReturn_name=Endless Return
+achEndlessReturn_desc=Upgrade Fated Return to Level {0}.
+amuletOfExpulsion_desc=When hitting a target with a {0}, if the target has outstanding DoT damage greater than their current HP and Barrier then all outstanding DoT damage is dealt instantly.
+alchemistsCharm_desc={0} Flask Effect. You now only gain the effect of your first {1} selected Flasks.
+menu_maxCopies=Max Item Copies Limit:
+menu_noLimit=No Limit
