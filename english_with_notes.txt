@@ -29,6 +29,8 @@ monster_name=Monster
 monster_plural=Monsters
 boss_name=Boss
 boss_plural=Bosses
+boss_plural_type={0} Bosses
+;boss_plural_type: {0} = Rarity
 raidMonster_name=Raid Monster
 raidMonster_plural=Raid Monsters
 raidBoss_name=Raid Boss
@@ -127,6 +129,10 @@ materialSource_agonyMissions=Agony Missions
 materialSource_soulTools=Soul Tools
 materialSource_factionDungeonsT3=Faction Dungeons Tier 3+
 materialSource_heroicRaids=Heroic Raids
+materialSource_mythicBounties=Mythic Bounties
+materialSource_mythicAgony=Mythic Agony Missions
+materialSource_mythicFaction=Mythic Faction Missions
+materialSource_mythicRaids=Mythic Raids
 restartMode_none=None
 restartMode_onDefeat=On Defeat
 restartMode_smart=Smart Restart
@@ -323,6 +329,8 @@ relicPerAscendancyLevel={0} Per Ascendancy Level
 ;relicPerAscendancyLevel: {0} = Number
 defaultAttack=Default Attack
 defaultAttack_plural=Default Attacks
+skill_name=Skill
+skill_plural=Skills
 na=N/A
 averageIlvl=Average ILvl: {0}
 ;averageIlvl: {0} = Number
@@ -604,13 +612,15 @@ healthRegenPercent_name=Health gained per Second
 healthRegenPercent_desc=The percentage of max HP regenerated every second
 healthRegenPercent_valuePositive=Gain {0} of Max HP per Second
 healthRegenPercent_valueNegative=Lose {0} of Max HP per Second
-barrier_name=Barrier
+barrier_name=Max Barrier
+barrier_simple=Barrier
+adddedBarrier_name=Added Max Barrier
 barrier_desc=Provides a temporary damage shield at the start of each combat stage
-barrier_desc_01=Barrier capped by Max HP. Uncapped Barrier: {0}
+barrier_desc_01=Max Barrier is capped by Max HP. Uncapped Max Barrier: {0}
 ;barrier_desc_01: {0} = Number
 barrier_glossary_desc_01={0} provides a bonus defensive layer on top of HP that resets to full with each combat stage.
 ;barrier_glossary_desc_01: {0} = Attribute Name
-barrier_glossary_desc_02={0} modifies the amount of {1} by it's percentage value.
+barrier_glossary_desc_02={0} modifies the amount of {1} by its percentage value.
 ;barrier_glossary_desc_02: {0} = Attribute Name, {1} = Attribute Name
 barrier_glossary_desc_03=By default {0} cannot exceed 50% of each characters max HP.
 ;barrier_glossary_desc_03: {0} = Attribute Name
@@ -671,19 +681,19 @@ allResistance_name=All Resistance
 allResistance_desc=Reduces damage taken by all attacks
 allResistance_glossary_desc_01={0} has multiple different sources: Melee, Ranged, Magic, Physical, Fire, Cold, Lightning, Arcane and Elemental.
 ;allResistance_glossary_desc_01: {0} = Attribute Name
-allResistance_glossary_desc_02={0} reduces the damage taken by it's respective damage type.
+allResistance_glossary_desc_02={0} reduces the damage taken by its respective damage type.
 ;allResistance_glossary_desc_02: {0} = Attribute Name
 allResistance_glossary_desc_03=Each individual {0} acts multiplicatively when reducing the damage of an attack with multiple damage types.
 ;allResistance_glossary_desc_03: {0} = Attribute Name
 evasionRating_name=Evasion Rating
 evasionRating_desc=Modifies the chance to evade an attack
-evasionRating_glossary_desc_01={0} modifies the chance to Evade an attack completely, avoiding it's damage and effects.
+evasionRating_glossary_desc_01={0} modifies the chance to Evade an attack completely, avoiding its damage and effects.
 ;evasionRating_glossary_desc_01: {0} = Attribute Name
-evasionRating_glossary_desc_02={0} modifies the {1} by it's percentage value.
+evasionRating_glossary_desc_02={0} modifies the {1} by its percentage value.
 ;evasionRating_glossary_desc_02: {0} = Attribute Name, {1} = Attribute Name
 dodgeChance_name=Dodge Chance
 dodgeChance_desc=Modifies the chance to Dodge an attack
-dodgeChance_glossary_desc={0} grants a chance to Dodge an attack completely, avoiding it's damage and effects. {0} is capped at 75%.
+dodgeChance_glossary_desc={0} grants a chance to Dodge an attack completely, avoiding its damage and effects. {0} is capped at 75%.
 ;dodgeChance_glossary_desc: {0} = Attribute Name
 blockRating_name=Block Rating
 blockRating_desc=Reduces the damage taken from Blocked attacks by {0}
@@ -702,7 +712,7 @@ criticalDefence_name=Critical Defence
 criticalDefence_desc=Modifies the amount of damage taken from critical strikes
 luck_name=Luck
 luck_desc=Increases the chance to find higher rarity items
-luck_glossary_desc_01={0} modifies the chance to find higher rarity items by it's percentage value.
+luck_glossary_desc_01={0} modifies the chance to find higher rarity items by its percentage value.
 ;luck_glossary_desc_01: {0} = Attribute Name
 luck_glossary_desc_02=When slaying a monster the {0} provided by each Character is added together to calculate the party {1}.
 ;luck_glossary_desc_02: {0} = Attribute Name, {1} = Attribute Name
@@ -710,7 +720,7 @@ luck_glossary_desc_03={0} also increases the chance to find {1} Items at {2} of 
 ;luck_glossary_desc_03: {0} = Attribute Name, {1} = Rarity Name, {2} = Percentage
 fortune_name=Fortune
 fortune_desc=Increases the chance to find items
-fortune_glossary_desc_01={0} modifies your chance to find items by it's percentage value.
+fortune_glossary_desc_01={0} modifies your chance to find items by its percentage value.
 ;fortune_glossary_desc_01: {0} = Attribute Name
 fortune_glossary_desc_02=When slaying a monster the {0} provided by each Character is added together to calculate the party {1}.
 ;fortune_glossary_desc_02: {0} = Attribute Name, {1} = Attribute Name
@@ -731,7 +741,7 @@ allRewards_desc=Increases Luck, Fortune, Fate, and Wealth
 allRewards_glossary_desc={0} modifies the value of {1}, {2}, {3}, and {4}
 ;allRewards_glossary_desc: {0} = Attribute Name, {1} = Attribute Name, {2} = Attribute Name, {3} = Attribute Name, {4} = Attribute Name
 increasedBarrier_name=Barrier Multiplier
-increasedBarrier_desc=Modifies maximum barrier
+increasedBarrier_desc=Modifies your Max Barrier
 increasedEvasionRating_name=Increased Evasion Rating
 increasedEvasionRating_desc=Modifies evasion rating
 ailmentAvoidance_name=Ailment Avoidance
@@ -785,11 +795,16 @@ cooldownReduction_desc=Reduces the length of skill cooldowns
 cooldownReduction_glossary_desc={0} modifies the Cooldown Time of skills and abilities.
 ;cooldownReduction_glossary_desc: {0} = Attribute Name
 stagger_name=Stagger
+staggered_name=Staggered
 stagger_desc=Percentage of Direct Damage Taken that is dealt over 10 Seconds
 stagger_attribute_desc={0} of Direct Damage Taken is dealt over 10 Seconds
 ;stagger_attribute_desc: {0} = Number
+stagger_attribute_desc_02=The amount of damage Staggered cannot exceed {0}.
+;stagger_attribute_desc: {
 stagger_glossary_desc={0} causes a percentage of Direct Damage Taken to be dealt over 10 Seconds instead of instantly.
 ;stagger_glossary_desc: {0} = Attribute Name
+stagger_glossary_desc_02={0} Damage ticks are dealt every {1} Seconds by default.
+;stagger_glossary_desc_02: {0} = Attribute Name, {1} = Number
 tripleDamage_name=Triple Damage
 tripleDamage_desc=Chance to deal Triple damage
 increasedBlockRating_name=Increased Block Rating
@@ -860,6 +875,7 @@ maim_bonus_desc={0} causes targets affected by {1} to have Less Attack Speed.
 skillMastery_name=Skill Mastery
 skillMastery_desc=Increases the Mastery Level of a Skill.
 skillMastery_bonus={0} Mastery Levels
+relicLevels_name=Relic Levels
 blessingStrength_name=Blessing Strength
 blessingStrength_desc=Increases the power of your Blessings
 thorns_name=Thorns
@@ -872,12 +888,25 @@ thorns_desc_04=Thorns Multiplier: {0}
 ;thorns_desc_04: {0} = Percentage
 thorns_desc_05=Thorns Conversion Bonus: {0}
 ;thorns_desc_05: {0} = Percentage
+thorns_desc_06=Weapon Reinforcement Bonus: {0}
+;thorns_desC_06: {0} = Percentage
+thorns_desc_07=Reflected Thorns Multiplier: {0}
+;thorns_desc_07: {0} = Percentage
 thorns_glossary_desc_01={0} deals damage to the attacker when targeted by a Direct Attack.
 ;thorns_glossary_desc_01: {0} = Thorns
-thorns_glossary_desc_02=Damage dealt by {0} can only be scaled by {0} related effects and will be modified by the attackers cast speed, normalized to 1 Second.
+thorns_glossary_desc_02=By default {0} damage is not increased by standard damage attributes, including: Damage, Damage Multiplier, Critical Damage, and Double / Triple Damage.
 ;thorns_glossary_desc_02: {0} = Thorns
+thorns_glossary_desc_03={0} damage is modified by the targets Damage Taken Multiplier.
+;thorns_glossary_desc_03: {0} = Thorns
+thorns_glossary_desc_04={0} damage is modified by the targets Armour.
+;thorns_glossary_desc_04: {0} = Thorns
+thorns_glossary_desc_05={0} damage is modified by the cast time of the enemy attack that triggered {0}, normalized to 1 Second. Slower enemy attacks will invoke higher {0} damage.
+;thorns_glossary_desc_05: {0} = Thorns
+thorns_glossary_desc_06=Each {0} Level of your Mainhand Weapon grants {1} More {2} Damage.
+;thorns_glossary_desc_06: {0} = Reinforcement, {1} = Percentage, {2} = Thorns
 thornsMultiplier_name=Thorns Multiplier
 thorns_conversion_name=Thorns Conversion
+thornsDamageMultiplier_name=Thorns Damage Multiplier
 restoreReduction_name=Reduced Health and Barrier recovery
 ;Buffs
 monster_magic=Magic
@@ -997,6 +1026,7 @@ endlessVoid_name=Endless Void
 endlessVoid_desc=A deep decent into nothingness awaits
 endlessAbyss_name=Endless Abyss
 endlessAbyss_desc=A dark chasm that fills you with dread
+realmOfTorment_name=Realm of Torment
 ancientBastion_name=Ancient Bastion
 ancientBastion_desc=In the far corner of the world a renewed evil gathers
 combatExpertise_title=Expertise Level: {0}
@@ -1052,7 +1082,7 @@ bounty_passiveResetWarning=Are you sure you want to reset all {0} Passives?
 bounty_inventoryWarning=You do not have enough free Inventory Slots to claim the {0} rewards.
 ;bounty_inventoryWarning: {0} = Bounty
 infamyLevel_name=Infamy Level
-infamyLevel_value=Infamy Level: {0}
+infamyLevel_value=Infamy Level {0}
 ;infamyLevel_value: {0} = Number
 infamyNextLevel_fame=Spend {0} {1} to reach {2}
 ;infamyNextLevel_fame: {0} = Number, {1} = Fame, {2} = Infamy Level X
@@ -1170,6 +1200,8 @@ faction_druidFoe_name=Fallen Circle
 faction_druidFoe_desc=The twisted remains of a once great civilization.
 faction_dungeon_name=Faction Dungeon
 faction_dungeon_plural=Faction Dungeons
+faction_tier=Faction Tier {0}
+;faction_tier: {0} = Number
 faction_stranger=Stranger
 faction_known=Known
 faction_ally=Ally
@@ -1192,6 +1224,9 @@ faction_dwarvenFortitude_desc=Characters with {0} gain {1} More Health
 ;faction_dwarvenFortitude_desc: {0} = Skill Name, {1} = Percentage
 faction_dwarvenExpertise_name=Dwarven Expertise
 faction_dwarvenExpertise_desc=Characters with {0} gain {1} Physical and Fire Penetration
+faction_dwarvenHero_name=Dwarven Hero
+faction_dwarvenHero_desc=Characters with {0} gain {1} More Damage Bonus from Skill Mastery
+;faction_dwarvenHero_desc: {0} = Percentage
 ;faction_dwarvenExpertise: {0} = Skill Name, {1} = Percentage
 faction_riverfootsMight_name=Riverfoot's Might
 faction_riverfootsMight_desc=Characters with {0} deal {1} More Damage
@@ -1205,6 +1240,7 @@ faction_riverfootsAgility_desc=Characters with {0} have {1} More Attack Speed
 faction_riverfootsFerocity_name=Riverfoot's Ferocity
 faction_riverfootsFerocity_desc=Characters with {0} gain {1} Armour Penetration
 ;faction_riverfootsFerocity_desc: {0} = Skill Name, {1} = Percentage
+faction_riverfootHero_name=Riverfoot Hero
 faction_elementalMight_name=Elemental Might
 faction_elementalMight_desc=Characters with {0} deal {1} More Damage
 ;faction_elementalMight_desc: {0} = Skill Name, {1} = Percentage
@@ -1216,6 +1252,7 @@ faction_elementalInvigoration_desc=Characters with {0} gain {1} More Barrier
 ;faction_elementalInvigoration_desc: {0} = Skill Name, {1} = Percentage
 faction_elementalExpertise_name=Elemental Expertise
 faction_elementalExpertise_desc=Characters with {0} gain {1} Elemental Penetration
+faction_elementalHero_name=Elemental Hero
 ;faction_elementalExpertise_desc: {0} = Skill Name, {1} = Percentage
 faction_druidicMight_name=Druidic Might
 faction_druidicMight_desc=Characters with {0} deal {1} More Damage
@@ -1229,6 +1266,7 @@ faction_druidicRestoration_desc=Characters with {0} gain {1} Healing Effectivene
 faction_druidicPotency_name=Druidic Potency
 faction_druidicPotency_desc=Characters with {0} gain {1} Flask Effect
 ;faction_druidicPotency_desc: {0} = Skill Name, {1} = Percentage
+faction_druidicHero_name=Druidic Hero
 faction_dwarvenBounty_name=Dwarven Bounty {0}
 ;faction_dwarvenBounty_name: {0} = Number
 faction_riverfootsBounty_name=Riverfoot's Bounty {0}
@@ -1317,10 +1355,10 @@ bladestorm_passive_02_name=Focused Blade
 bladestorm_passive_02_desc={0} deals {1} More Damage if there is only {2} potential target
 ;bladestorm_passive_02_desc: {0} = Skill Name, {1} = Percentage, {2} = Number
 bladestorm_passive_03_name=Repeating Strikes
-bladestorm_passive_03_desc=Each target hit by {0} reduces its Cooldown by {1} Seconds
+bladestorm_passive_03_desc=Each time {0} hits a target its Cooldown is reduced by {1} Second
 ;bladestorm_passive_03_desc: {0} = Skill Name, {1} = Number
 bladestorm_passive_04_name=Stormcall
-bladestorm_passive_04_desc=If {0} hits only {1} target it will only incur a {2} Second cooldown
+bladestorm_passive_04_desc=If {0} has only {1} potential target it will only incur a {2} Second cooldown
 ;bladestorm_passive_04_desc: {0} = Skill Name, {1} = Number, {2} = Number
 bladestorm_passive_05_name=Vampiric Blade
 bladestorm_passive_05_desc={0} heals the caster for {1} of Max HP
@@ -1415,6 +1453,7 @@ rarity_legendary=Legendary
 rarity_mythical=Mythical
 rarity_divine=Divine
 rarity_paragon=Paragon
+rarity_pristine=Pristine
 rarity_unique=Unique
 attribute_offensive=Offensive
 attribute_defensive=Defensive
@@ -1616,6 +1655,30 @@ overloadCore_plural=Overload Cores
 overloadCore_desc=An extremely rare item used to perform Nemesis Overloads on Equipment.
 overloadCoreObtained_desc=Obtained from Heroic Raids after building the {0}.
 ;overloadCoreObtained_desc: {0} = Upgrade Name
+pristineOrb_name=Pristine Orb
+pristineOrb_plural=Pristine Orbs
+pristineOrb_desc=Used to Upgrade the Paragon Level of Equipment beyond Level 10.
+pristineOrbObtained_desc=Obtained from completing {0} {1}.
+;pristineOrbObtained_desc: {0} = Difficulty, {1} = Mission Name
+pristineBinding_name=Pristine Binding
+pristineBinding_plural=Pristine Bindings
+pristineBinding_desc=Used to Upgrade the Reinforcement Level of Equipment beyond Level 10.
+pristineCore_name=Pristine Core
+pristineCore_plural=Pristine Cores
+diamond_name=Diamond
+mythicalDiamond_name=Mythical Diamond
+divineDiamond_name=Divine Diamond
+pristinDiamond_name=Pristine Diamond
+diamond_name={0} Diamond
+;diamond_name: {0} = Rarity
+diamond_plural={0} Diamonds
+;diamond_plural: {0}
+diamond_desc_01=Obtained by completing Item Research objectives or very rarely from {0}.
+;diamond_desc_01: {0} = Drop Location
+diamond_desc_02=Can be used to duplicate existing {0} Items or replicate researched Items.
+;diamond_desc_02: {0} = Rarity
+diamond_desc_03=Drop rate is increased by {0} for each completed {1} Item research.
+;diamond_desc_03: {0} = Percentage, {1} = Rarity
 ;Equipment
 equipWarning_level=This item cannot be equipped until level {0}
 ;equipWarning_level: {0} = Number
@@ -1890,6 +1953,7 @@ freezingPoint=Freezing Point
 cuttingEdge=Cutting Edge
 conductionArbalest=Conduction Arbalest
 virulence=Virulence
+endbringer=Endbringer
 ;armour
 leatherChest=Leather Chest
 clothRobes=Cloth Robes
@@ -2171,6 +2235,16 @@ chargedGrips=Charged Grips
 energisingClasp=Energising Clasp
 stormCuffs=Storm Cuffs
 stormCrest=Storm Crest
+vengeanceCape=Vengeance Cape
+spikedVambrace=Spiked Vambrace
+luckyBond=Lucky Bond
+unfetteredShroud=Unfettered Shroud
+theLongHaul=The Long Haul
+eternalGuard=Eternal Guard
+reinforcedProtectors=Reinforced Protectors
+constructsGuard=Construct's Guard
+spectralAdvantage=Spectral Advantage
+ascensionStriders=Ascension Striders
 ;Accessories
 copperAmulet=Copper Amulet
 ironChain=Iron Chain
@@ -2235,8 +2309,8 @@ toxicVial=Toxic Vial
 blazingCatalyst=Blazing Catalyst
 temporalStone=Temporal Stone
 lightningTalisman=Lightning Talisman
-blisteringBand=Blistering Band
-nullifyingBand=Nullifying Band
+masteryBand=Mastery Band
+alchemistsBand=Alchemist's Band
 extinguishingBand=Extinguishing Band
 frozenTalisman=Frozen Talisman
 malady=Malady
@@ -2262,6 +2336,13 @@ viridianBand=Viridian Band
 disintegrationBand=Disintegration Band
 stormBeacon=Storm Beacon
 indomitableRelic=Indomitable Relic
+thornedPendant=Thorned Pendant
+vengefulBand=Vengeful Band
+naturesHeart=Nature's Heart
+expanse=Expanse
+hexBand=Hex Band
+amuletOfExpulsion=Amulet of Expulsion
+alchemistsCharm=Alchemist's Charm
 ;gems
 cutRuby=Cut Ruby
 cutOpal=Cut Opal
@@ -2278,6 +2359,7 @@ arcanestone=Arcanestone
 steelPrism=Steel Prism
 ferrousCore=Ferrous Core
 decayingFragment=Decaying Fragment
+berylCore=Beryl Core
 meteorite=Meteorite
 imperialStar=Imperial Star
 heartstone=Heartstone
@@ -2285,6 +2367,7 @@ shiftingPearl=Shifting Pearl
 jewelOfTheEmpire=Jewel Of The Empire
 heartOfTheAbyss=Heart Of The Abyss
 masteryFocus=Mastery Focus
+glimmer=Glimmer
 ;offhands
 basicShield=Basic Shield
 ironShield=Iron Shield
@@ -2362,6 +2445,12 @@ bandOfUndeath_passive_07_desc=Take {0} Less Damage while unaffected by {1}.
 bandOfUndeath_passive_08_name=Aura of Undeath
 bandOfUndeath_passive_08_desc=When an Ally is slain there is a {0} chance they will be restored to {1} Max HP and Barrier.
 ;bandOfUndeath_passive_08_desc: {0} = Percentage, {1} = Percentage
+bandOfUndeath_passive_09_name=Determination
+bandOfUndeath_passive_09_desc=When a Character is restored by {0} they are granted {1} causing them to take {2} Less Damage for {3} Seconds.
+;bandOfUndeath_passive_09_desc: {0} = Item Name, {1} = Buff Name, {2} = Percentage, {3} = Number
+bandOfUndeath_passive_10_name=Eternal Undeath
+bandOfUndeath_passive_10_desc=When the wearer is restored by {0} there is a {1} chance that {2} will not be applied.
+;bandOfUndeath_passive_10_desc: {0} = Item Name, {1} = Percentage, {2} = Buff Name
 warlordsTalisman_name=Warlord's Signet
 warlordsTalisman_desc=You feel your rage growing with every victory...
 warlordsTalisman_bonus=When a target is slain gain a stack of {0} causing you to deal {1} More Damage. Stacks up to {2}. All stacks of {0} are removed at the start of each Combat Loop.
@@ -2391,6 +2480,12 @@ warlordsTalisman_passive_07_desc=Take {0} Less Damage for each stack of {1}.
 warlordsTalisman_passive_08_name=Warlord's Blessing
 warlordsTalisman_passive_08_desc=Upon reaching {0} stacks of {1} each Ally deals {2} More Damage.
 ;warlordsTalisman_passive_08_desc: {0} = Number, {1} = Buff Name, {2} = Percentage
+warlordsTalisman_passive_09_name=Greater Might
+warlordsTalisman_passive_09_desc={0} can now stack up to {1}.
+;warlordsTalisman_passive_09_desc: {0} = Buff Name, {1} = Number
+warlordsTalisman_passive_10_name=Warlord's Fury
+warlordsTalisman_passive_10_desc=Gain {0} stack of {1} when hitting a Boss with a Skill
+;warlordsTalisman_passive_10_desc: {0} = Number, {1} = Buff Name, 
 magicFinders_name=Magic Finders
 magicFinders_desc=An alluring glow consumes your vision...
 magicFinders_bonus=Monsters grant additional Material rewards when slain.
@@ -2418,6 +2513,12 @@ magicFinders_passive_07_desc=Level 150+ Bosses have a {0} chance to drop a {1} o
 magicFinders_passive_08_name=Mastery Scavenger
 magicFinders_passive_08_desc=Level 150+ Bosses have a {0} chance to drop a {1} when slain.
 ;magicFinders_passive_08_desc: {0} = Percentage, {1} = Item Name
+magicFinders_passive_09_name=Pristine Envoy
+magicFinders_passive_09_desc=Increases the chance for the {0} to spawn on Mythic Bounty / Agony / Faction missions by {1}.
+;magicFinders_passive_09_desc: {0} = Monster Name, {1} = Percentage
+magicFinders_passive_10_name=Pristine Scavenger
+magicFinders_passive_10_desc=Mythic difficulty Raid Bosses have a {0} chance to drop a {1} when slain.
+;magicFinders_passive_10_desc: {0} = Percentage, {1} = Item Name
 alchemistsSash_name=Alchemists Sash
 alchemistsSash_desc=You feel a sense of overwhelming power...
 alchemistsSash_bonus=Gain a random {0} at the start of each Combat Loop.
@@ -2447,6 +2548,12 @@ alchemistsSash_passive_07_desc=The first {0} applied is always the {1} Buff.
 alchemistsSash_passive_08_name=Excess Flasks
 alchemistsSash_passive_08_desc=Your allies gain {0} random {1} at the start of each Combat Loop.
 ;alchemistsSash_passive_08_desc: {0} = Number, {1} = Buff Name
+alchemistsSash_passive_09_name=Alchemical Sabotage
+alchemistsSash_passive_09_desc={0} now applies {1} additional negative {2}.
+;alchemistsSash_passive_09_desc: {0} = Passive Name, {1} = Number, {2} = Buff Name
+alchemistsSash_passive_10_name=Master Alchemist
+alchemistsSash_passive_10_desc=You start each Combat Loop with {0} additional random {1}.
+;alchemistsSash_passive_10_desc: {0} = Number, {1} = Buff Name
 chromaticBow_name=Chromatic Bow
 chromaticBow_desc=The bow appears to transform before your eyes...
 chromaticBow_bonus=Gain {0}, {1}, {2} or {3} Imbuement for {4} Seconds causing you to deal {5} More Damage of the current damage type. This effect rotates.
@@ -2481,6 +2588,12 @@ chromaticBow_passive_07_desc={0} now only grants the {1} Imbuement which now cau
 chromaticBow_passive_08_name=Lightning Priority
 chromaticBow_passive_08_desc={0} now only grants the {1} Imbuement which now causes you to deal {2} More {1} Damage.
 ;chromaticBow_passive_08_desc: {0} = Item Name, {1} = Damage Type, {2} = Percentage
+chromaticBow_passive_09_name=Chromatic Impulse
+chromaticBow_passive_09_desc=Your attacks deal {0} More Damage against targets affected by {1}, {2}, and {3}.
+;chromaticBow_passive_09_desc: {0} = Percentage, {1} = Ignite, {2} = Shock, {3} = Chill
+chromaticBow_passive_10_name=Chromatic Override
+chromaticBow_passive_10_desc=When {0}, {1}, {2}, or {3} is active your Skills will use the chosen damage type.
+;chromaticBow_passive_10_desc: {0} = Passive Name, {1} = Passive Name, {2} = Passive Name, {3} = Passive Name 
 abyssalCuffs_name=Abyssal Cuffs
 abyssalCuffs_desc=A dark determination fills your mind...
 abyssalCuffs_bonus=Every {0} {1} will automatically cast your {2} without incurring its cooldown.
@@ -2510,6 +2623,12 @@ abyssalCuffS_passive_07_desc=Casting an {0} reduces the Cooldown of your {1} by 
 abyssalCuffs_passive_08_name=Deadly Casting
 abyssalCuffS_passive_08_desc=Your {0} deal {1} More Damage.
 ;abyssalCuffs_passive_08_desc: {0} = Offensive Cooldowns, {1} = Percentage
+abyssalCuffs_passive_09_name=Borrowed Strength
+abyssalCuffS_passive_09_desc=Your {0} deal {1} More Damage.
+;abyssalCuffS_passive_09_desc: {0} = Faction Cooldowns, {1} = Percentage
+abyssalCuffs_passive_10_name=Chain Casting
+abyssalCuffS_passive_10_desc=When {0} casts your {1} it also has a {2} chance to cast your {3}.
+;abyssalCuffS_passive_10_desc: {0} = Item Name, {1} = Offensive Cooldown, {2} = Percentage, {3} = Faction Cooldown
 serpentstone_name=Serpentstone
 serpentstone_desc=Wielding the stone grants you a sense of kinship...
 serpentstone_bonus=Summons a {0}. Your Skills cause your {0} to cast {1} against each target dealing {2} Skill Damage.
@@ -2542,6 +2661,12 @@ serpentstone_passive_07_desc={0} now also reduces the targets Physical Resistanc
 serpentstone_passive_08_name=Sacrifice
 serpentstone_passive_08_desc=When you take fatal damage your {0} will sacrifice itself to restore you to {1} of Max HP and Barrier. Your {0} will return at the start of each Combat Loop.
 ;serpentstone_passive_08_desc: {0} = Buff Name, {1} = Percentage
+serpentstone_passive_09_name=Recharging Strike
+serpentstone_passive_09_desc={0} reduces your {1} and {2} by {3} Seconds.
+;serpentstone_passive_09_desc: {0} = Skill Name, {1} = Offensive Cooldown, {2} = Faction Cooldown, {3} = Number
+serpentstone_passive_10_name=Heavy Strike
+serpentstone_passive_10_desc={0} now deals {1} More Damage when triggered by an {2} or a {3}.
+;serpentstone_passive_10_desc: {0} = Skill Name, {1} = Percentage, {2} = Offensive Cooldown, {3} = Faction Cooldown
 viziersClutch_name=Vizier's Clutch
 viziersClutch_desc=You gain an ethereal aura...
 viziersClutch_bonus=When affected by Barrier you are unaffected by Area Attacks.
@@ -2561,7 +2686,7 @@ viziersClutch_passive_05_name=Enhanced Focus
 viziersClutch_passive_05_desc=After avoiding an Area Attack your next Skill deal {0} More Damage.
 ;viziersClutch_passive_05_desc: {0} = Percentage
 viziersClutch_passive_06_name=Quick Reflexes
-viziersClutch_passive_06_desc=Avoiding an Area Attack has a {0} chance to cast your {1} without incurring it's Cooldown.
+viziersClutch_passive_06_desc=Avoiding an Area Attack has a {0} chance to cast your {1} without incurring its Cooldown.
 ;viziersClutch_passive_06_desc: {0} = Percentage, {1} = Offensive Cooldown
 viziersClutch_passive_07_name=Recursive Reflexes
 viziersClutch_passive_07_desc=Avoiding an Area Attack reduces the Cooldown of your {0} by {1} Seconds.
@@ -2569,9 +2694,15 @@ viziersClutch_passive_07_desc=Avoiding an Area Attack reduces the Cooldown of yo
 viziersClutch_passive_08_name=Fumble
 viziersClutch_passive_08_desc=Avoiding an Area Attack causes the Attacker to deal {0} Less Area Damage for {1} Seconds.
 ;viziersClutch_passive_08_desc: {0} = Percentage, {1} = Number
+viziersClutch_passive_09_name=Barrier Blade
+viziersClutch_passive_09_desc=When attacking you gain an additional {0} of your Max Barrier as Adaptive Damage.
+;viziersClutch_passive_09_desc: {0} = Percentage
+viziersClutch_passive_10_name=Energy Overflow
+viziersClutch_passive_10_desc=Deal {0} More Damage while you have over {1} Barrier
+;viziersClutch_passive_10_desc: {0} = Percentage, {1} = Number
 demonicSpaulder_name=Demonic Spaulder
 demonicSpaulder_desc=You fixate onto a single target...
-demonicSpaulder_bonus=Your Area Attacks now repeatedly strike the first target instead of hitting multiple targets.
+demonicSpaulder_bonus=Your Area Attacks now repeatedly strike the first target instead of hitting multiple targets. The number of hits cannot exceed the number of targets on the field.
 demonicSpaulder_frenzied=Frenzied
 demonicSpaulder_frenzyCharge=Frenzy Charge
 demonicSpaulder_passive_01_name=Deadly Judgment
@@ -2598,10 +2729,16 @@ demonicSpaulder_passive_07_desc=You can now have up to {0} {1}.
 demonicSpaulder_passive_08_name=Protective Frenzy
 demonicSpaulder_passive_08_desc={0} now also cause you to take {1} Less Damage per stack.
 ;demonicSpaulder_passive_08_desc: {0} = Percentage
+demonicSpaulder_passive_09_name=Sharpened Awareness
+demonicSpaulder_passive_09_desc=Your {0} that deal Area Damage reduce your {1} and {2} by {3} Seconds.
+;demonicSpaulder_passive_09_desc: {0} = Default Attacks, {1} = Offensive, {2} = Faction, {3} = Number
+demonicSpaulder_passive_10_name=Expansive Fury
+demonicSpaulder_passive_10_desc=Your attacks deal {0} More Damage while there are at least {1} targets on the field.
+;demonicSpaulder_passive_10_desc: {0} = Percentage, {1} = Number
 gravedancer_name=Gravedancer
 gravedancer_desc=Forged by the legendary Swordsmith this blade carries a dark secret...
-gravedancer_bonus=Your Damage over Time effects now deal their damage instantly instead of applying a stack of {0}, {1}, or {2}.
-;gravedancer_bonus: {0} = Bleed, {1} = Poison, {2} = Ignite
+gravedancer_bonus=Your Damage over Time effects now deal their damage instantly instead of applying a stack of {0}, {1}, {2}, or {3}.
+;gravedancer_bonus: {0} = Bleed, {1} = Poison, {2} = Ignite, {3} = Disintegrate
 gravedancer_passive_01_name=Lucid Blade
 gravedancer_passive_01_desc=Deal {0} More Damage to targets unaffected by {1}, {2}, or {3}.
 ;gravedancer_passive_01_desc: {0} = Percentage, {1} = Bleed, {2} = Poison, {3} = Ignite
@@ -2618,14 +2755,20 @@ gravedancer_passive_05_name=Deadly Ailments
 gravedancer_passive_05_desc=Your Damage over Time effects deal {0} More Damage for each stack of {1}, {2}, or {3} on the target up to a max of {4} stacks.
 ;gravedancer_passive_05_desc: {0} = Percentage, {1} = Bleed, {2} = Poison, {3} = Ignite, {4} = Number
 gravedancer_passive_06_name=Enhanced Bleed
-gravedancer_passive_06_desc=Your Attacks that would apply a stack of {0} cause the target to take {1} More Damage for {2} Seconds. Stacks up to {3}.
+gravedancer_passive_06_desc=Your attacks that would apply a stack of {0} cause the target to take {1} More Damage for {2} Seconds. Stacks up to {3}.
 ;gravedancer_passive_06_desc: {0} = Bleed, {1} = Percentage, {2} = Number, {3} = Number
 gravedancer_passive_07_name=Enhanced Poison
-gravedancer_passive_07_desc=Your Attacks that would apply a stack of {0} cause the target to deal {1} Less Damage for {2} Seconds. Stacks up to {3}.
+gravedancer_passive_07_desc=Your attacks that would apply a stack of {0} cause the target to deal {1} Less Damage for {2} Seconds. Stacks up to {3}.
 ;gravedancer_passive_07_desc: {0} = Poison, {1} = Percentage, {2} = Number, {3} = Number
 gravedancer_passive_08_name=Enhanced Ignite
 gravedancer_passive_08_desc=Your attacks that would apply a stack of {0} reduce the targets Elemental Resistance by {1} for {2} Seconds. Stacks up to {3}.
 ;gravedancer_passive_08_desc: {0} = Ignite, {1} = Number, {2} = Number, {3} = Number
+gravedancer_passive_09_name=Enhanced Disintegrate
+gravedancer_passive_09_desc=Your attacks that would apply a stack of {0} now cause the target to have {1} Less Attack Speed for {2} Seconds. Stacks up to {3}.
+;gravedancer_passive_09_desc: {0} = Disintegrate, {1} = Percentage, {2} = Number, {3} = Number
+gravedancer_passive_10_name=Lethality
+gravedancer_passive_10_desc=Your Damage over Time effects grant {0} More Damage for {1} Seconds. Stacks up to {2}.
+;gravedancer_passive_10_desc: {0} = Percentage, {1} = Number, {2} = Number
 thunderCore_name=Thunder Core
 thunderCore_desc=A small sphere pulsing with energy
 thunderCore_bonus=While equipped the {0} deals {1} Skill Damage to {2} target every {3} Second. Damage dealt is increased by Attack Speed.
@@ -2656,6 +2799,80 @@ thunderCore_passive_07_desc={0} now also reduces the targets Elemental Resistanc
 thunderCore_passive_08_name=Lethal Shock
 thunderCore_passive_08_desc={0} will now {1} non Boss targets below {2} HP
 ;thunderCore_passive_08_desc: {0} = Skill Name, {1} = Execute, {2} = Percentage
+thunderCore_passive_09_name=Chilling Grasp
+thunderCore_passive_09_desc={0} applies a powerful {1} to the target with {2} Ailment Effect for {3} Seconds. This {1} is unaffected by the casters Ailment Effect.
+;thunderCore_passive_09_desc: {0} = Skill Name, {1} = Chill, {2} = Percentage, {3} = Number
+thunderCore_passive_10_name=Frigid Strikes
+thunderCore_passive_10_desc={0} deals {1} More Damage to targets affected by {2}.
+;thunderCore_passive_10_desc: {0} = Skill Name, {1} = Percentage, {2} = Chill
+aegisOfRetribution_name=Aegis of Retribution
+aegisOfRetribution_desc=An ornate shield that fills you with righteous fury
+aegisOfRetribution_bonus={0} chance to deal {1} damage to {2} additional target when targeted by an attack that triggers {1}.
+;aegisOfRetribution_bonus: {0} = Percentage, {1} = Thorns, {2} = Number
+aegisOfRetribution_passive_01_name=Greater Thorns
+aegisOfRetribution_passive_01_desc=Gain {0} Thorns.
+;aegisOfRetribution_passive_01_desc: {0} = Number
+aegisOfRetribution_passive_02_name=Thorned Protection
+aegisOfRetribution_passive_02_desc=Take {0} Less Damage.
+;aegisOfRetribution_passive_02_desc: {0} = Percentage
+aegisOfRetribution_passive_03_name=Thorned Regeneration
+aegisOfRetribution_passive_03_desc=Restore {0} of Max HP and Max Barrier when dealing {1} damage.
+;aegisOfRetribution_passive_03_desc: {0} = Percentage, {1} = Thorns
+aegisOfRetribution_passive_04_name=Swift Assault
+aegisOfRetribution_passive_04_desc=Each time you deal {0} damage gain {1} Attack Speed for {2} Seconds. This effect stacks up to {3}.
+;aegisOfRetribution_passive_04_desc: {0} = Thorns, {1} = Percentage, {2} = Number, {3} = Number
+aegisOfRetribution_passive_05_name=Aegis of Recovery
+aegisOfRetribution_passive_05_desc=Dealing {0} damage reduces your {1} by {2} Seconds.
+;aegisOfRetribution_passive_05_desc: {0} = Thorns, {1} = Defensive, {2} = Number
+aegisOfRetribution_passive_06_name=Deadly Reflection
+aegisOfRetribution_passive_06_desc=When targeted by an attack your {0} deals {1} More Damage
+;aegisOfRetribution_passive_06_desc: {0} = Thorns, {1} = Percentage
+aegisOfRetribution_passive_07_name=Rapid Thorns
+aegisOfRetribution_passive_07_desc=Gain {0} More Attack Speed
+;aegisOfRetribution_passive_07_desc: {0} = Percentage
+aegisOfRetribution_passive_08_name=Amplified Thorns
+aegisOfRetribution_passive_08_desc=Dealing {0} damage to a target causes them to take {1} More Damage for {2} Seconds.
+;aegisOfRetribution_passive_08_desc: {0} = Thorns, {1} = Percentage, {2} = Number
+aegisOfRetribution_passive_09_name=Greater Retribution
+aegisOfRetribution_passive_09_desc=The base effect of {0} gains an additional {1} chance to occur.
+;aegisOfRetribution_passive_09_desc: {0} = Item Name, {1} = Percentage
+aegisOfRetribution_passive_10_name=Exposure
+aegisOfRetribution_passive_10_desc=If the target has greater than {0} Armour Rating your {1} damage bypasses it. Armour Penetration applies after this effect.
+;aegisOfRetribution_passive_10_desc: {0} = Number, {1} = Thorns
+dreadCrusher_name=Dread Crusher
+dreadCrusher_desc=No foe can withstand its might
+dreadCrusher_bonus=Your {0} and {1} deal More Damage equal to {2} of your Attack Speed bonus.
+;dreadCrusher_bonus: {0} = Offensive Cooldowns, {1} = Faction Cooldowns, {2} = Percentage
+dreadCrusher_passive_01_name=Swift Assault
+dreadCrusher_passive_01_desc=Each time you cast an {0} or {1} gain {2} Attack Speed for {3} Seconds. This effect stacks up to {4}.
+;dreadCrusher_passive_01_desc: {0} = Offensive Cooldown, {1} = Faction Cooldown, {2} = Percentage, {3} = Number, {4} = Number
+dreadCrusher_passive_02_name=Deadly Cooldowns
+dreadCrusher_passive_02_desc=Your {0} and {1} deals {2} More Damage.
+;dreadCrusher_passive_02_desc: {0} = Offensive Cooldowns, {1} = Faction Cooldowns, {2} = Percentage
+dreadCrusher_passive_03_name=Parry
+dreadCrusher_passive_03_desc=Gain {0} Block Chance and {1} Block Rating.
+;dreadCrusher_passive_03_desc: {0} = Percentage, {2} = Percentage
+dreadCrusher_passive_04_name=Lethal Dread
+dreadCrusher_passive_04_desc=Gain {0} Double Damage.
+;dreadCrusher_passive_04_desc: {0} = Percentage
+dreadCrusher_passive_05_name=Exploit
+dreadCrusher_passive_05_desc=Deal {0} More Damage to {1} targets.
+;dreadCrusher_passive_05_desc: {0} = Percentage, {1} = Stunned
+dreadCrusher_passive_06_name=Healthy Strikes
+dreadCrusher_passive_06_desc=Gain {0} of your Max HP as Adaptive Damage.
+;dreadCrusher_passive_06_desc: {0} = Percentage
+dreadCrusher_passive_07_name=Rapid Strikes
+dreadCrusher_passive_07_desc=Gain {0} More Attack Speed.
+;dreadCrusher_passive_07_desc: {0} = Percentage
+dreadCrusher_passive_08_name=Recurring Strikes
+dreadCrusher_passive_08_desc={0} chance when casting an {1} or {2} that the Cooldown is instantly reset.
+;dreadCrusher_passive_08_desc: {0} = Percentage, {1} = Offensive Cooldown, {2} = Faction Coooldown
+dreadCrusher_passive_09_name=Greater Dread
+dreadCrusher_passive_09_desc=The base of effect of {0} applies an additional {1} of your Attack Speed bonus.
+;dreadCrusher_passive_09_desc: {0} = Item Name, {1} = Percentage
+dreadCrusher_passive_10_name=Crushed
+dreadCrusher_passive_10_desc=Your attacks have a {0} chance to reduce the targets Armour by {1} for {2} Seconds.
+;dreadCrusher_passive_10_desc: {0} = Percentage, {1} = Percentage, {2} = Number
 ;classes
 warrior=Warrior
 ranger=Ranger
@@ -2989,7 +3206,7 @@ renegade_passive_02_name=Swift Reflexes
 renegade_passive_02_desc=Each time you {0} or {1} an attack you gain {2} Attack Speed for {3} Seconds. This effect can stack up to {4}
 ;renegade_passive_02_desc: {0} = Dodge, {1} = Evade, {2} = Percentage, {3} = Number, {4} = Number
 renegade_passive_03_name=Expulsion
-renegade_passive_03_desc=When you drop below {0} HP all active {1} stacks are removed and replaced with stacks that deal no damage.
+renegade_passive_03_desc=When you drop below {0} HP all active {1} stacks are removed. When a stack of {1} is removed by any source it is replaced with a stack that deals no damage for the remainder of its duration.
 ;renegade_passive_03_desc: {0} = Percentage, {1} = Stagger
 renegade_passive_04_name=Cleanse Wounds
 renegade_passive_04_desc=When a stack of {0} is removed you are healed for {1} of Max HP and Max Barrier
@@ -3031,11 +3248,11 @@ renegade_passive_16_name=Provoke
 renegade_passive_16_desc=Your Skills {0} each target hit for {1} Seconds
 ;renegade_passive_16_desc: {0} = Taunt, {1} = Number
 renegade_passive_17_name=Purging Rebuke
-renegade_passive_17_desc=If you have more than {0} stacks of {1} your Skills deal {2} More Damage and remove {3} stack
+renegade_passive_17_desc=If you have {0} or more stacks of {1} your Skills deal {2} More Damage and remove {3} stack
 ;renegade_passive_17_desc: {0} = Number, {1} = Stagger, {2} = Percentage, {3} = Number
 renegade_passive_18_name=Stagger Duration
-renegade_passive_18_desc={0} now lasts {1} Seconds by default
-;renegade_passive_18_desc: {0} = Stagger, {1} = Number
+renegade_passive_18_desc={0} now lasts {1} Seconds by default. {0} ticks deal {2} More Damage but now occur every {3} Seconds
+;renegade_passive_18_desc: {0} = Stagger, {1} = Number, {2} = Percentage, {2} = Number
 renegade_passive_19_name=Rugged Protection
 renegade_passive_19_desc=Gain {0} Armour per stack of {1}
 ;renegade_passive_19_desc: {0} = Percentage, {1} = Stagger
@@ -3074,7 +3291,7 @@ archmage_passive_09_name=Flare
 archamge_passive_09_desc=Gain {0} Flare
 ;archmage_passive_09_desc: {0} = Percentage
 archmage_passive_10_name=Elemental Ignition
-archamge_passive_10_desc={0} deals {1} More Damage and deals it's damage as {2} over {3} Seconds
+archamge_passive_10_desc={0} deals {1} More Damage and deals its damage as {2} over {3} Seconds
 ;archmage_passive_10_desc: {0} = Elemental Blast, {1} = Percentage, {2} = Ignite, {3} = Number
 archmage_passive_11_name=Icy Veins
 archamge_passive_11_desc=While affected by {0} you now gain {1} More Attack Speed instead of Less Attack Speed
@@ -3203,7 +3420,7 @@ battlemage_passive_07_name=Impervious
 battlemage_passive_07_desc=Gain {0} Ailment Avoidance while you have Barrier
 ;battlemage_passive_07_desc: {0} = Percentage
 battlemage_passive_08_name=Divine Rift
-battlemage_passive_08_desc={0} of Damage Taken will bypass Barrier
+battlemage_passive_08_desc=Up to {0} of Damage Taken will bypass Barrier.
 ;battlemage_passive_08_desc: {0} = Percentage
 battlemage_passive_09_name=Swift Strikes
 battlemage_passive_09_desc=While you have Barrier you also gain {0} More Attack Speed
@@ -3212,7 +3429,7 @@ battlemage_passive_10_name=Replenishing Aura
 battlemage_passive_10_desc=When you regenerate Barrier from Barrier Regen your allies restore {0} of the amount
 ;battlemage_passive_10_desc: {0} = Percentage
 battlemage_passive_11_name=Energy Storage
-battlemage_passive_11_desc=Your Max Barrier is uncapped by HP
+battlemage_passive_11_desc=Your Max Barrier attribute is now uncapped by your Max HP
 battlemage_passive_12_name=Divine Regeneration
 battlemage_passive_12_desc=You Health Regen also applies to your Barrier but you gain {0} Healing Effectiveness
 ;battlemage_passive_12_desc: {0} = Percentage
@@ -3288,7 +3505,7 @@ crusader_passive_15_desc=When you apply a {0} through your {1} powers you reduce
 crusader_passive_16_desc=Casting a Skill has a {0} chance to grant {1} to the caster and their allies, granting {2} Health and Barrier gain on hit for {3} Seconds. Your {4} are {5} stronger
 ;crusader_passive_16_desc: {0} = Percentage, {1} = Buff Name, {2} = Percentage, {3} = Number, {4} = Buff Name, {5} = Percentage
 crusader_passive_17_name=Divine Accuracy
-crusader_passive_17_desc=Your attacks ignore the targets Armour while you are affected by {0} or more {1}. This effect works in conjunction with Armour Penetration
+crusader_passive_17_desc=Your attacks bypass the targets Armour while you are affected by {0} or more {1}. Armour Penetration is applied after this effect
 ;crusader_passive_17_desc: {0} = Number, {1} = Buff Name
 crusader_passive_18_name=Last Rites
 crusader_passive_18_desc=When you take fatal damage you restore {0} of your Max HP and Barrier and gain all {1} for {2} Seconds. This can only occur once per Mission Loop
@@ -3448,17 +3665,23 @@ fatedRevenge_passive_04_desc=Gain {0} More Attack Speed while affected by {1}
 fatedRevenge_passive_05_name=Vengeance
 fatedRevenge_passive_05_desc=Deal {0} More Damage while affected by {1}
 ;fatedRevenge_passive_05_desc: {0} = Percentage, {1} = Buff Name
+fatedRevenge_passive_06_name=Spiteful
+fatedRevenge_passive_06_desc=Upon taking fatal damage heal to {0} of Max HP and Max Barrier. This can only occur once per Mission Loop.
+;fatedRevenge_passive_06_desc: {0} = Percentage
+fatedRevenge_passive_07_name=Retaliation
+fatedRevenge_passive_07_desc=When there is only {0} target on the field, {1} stacks last an additional {2} Seconds
+;fatedRevenge_passive_07_desc: {0} = Number, {1} = Buff Name, {2} = Number
 fatedAggression_name=Fated Aggression
-fatedAggression_desc=Casting a Direct Skill applies a stack of {0} to each target hit up to a max of {1} stacks. Your Direct attacks deal {2} More Damage for each stack of {0} on the target
+fatedAggression_desc=Casting a Direct Skill applies a stack of {0} to each target hit, up to a max of {1} stacks. Your Direct Attacks deal {2} More Damage for each stack of {0} on the target
 ;fatedAggression_desc: {0} = Buff Name, {1} = Number, {2} = Percentage
-fatedAggression_short_desc=You can now apply up to {0} stacks of {1} to each target.
-;fatedAggression_short_desc: {0} = Number, {1} = Buff Name
+fatedAggression_short_desc=Your Direct Attacks now deal {0} More Damage for each stack of {1} on the target.
+;fatedAggression_short_desc: {0} = Percentage, {1} = Buff Name
 fatedAggression_deathmarked=Deathmarked
 fatedAggression_passive_01_name=Major Aggression
 fatedAggression_passive_01_desc=Your Direct attacks gain {0} Double Damage against targets affected by {1}
 ;fatedAggression_passive_01_desc: {0} = Percentage, {1} = Buff Name
 fatedAggression_passive_02_name=Contagion
-fatedAggression_passive_02_desc=When a target is slain their stacks of {0} are shared between the remaining targets
+fatedAggression_passive_02_desc=When a target is slain their stacks of {0} are copied to the remaining targets
 ;fatedAggression_passive_02_desc: {0} = Buff Name
 fatedAggression_passive_03_name=Critical Aggression
 fatedAggression_passive_03_desc=Your Direct attacks gain {0} Critical Damage against targets affected by {1}
@@ -3469,6 +3692,12 @@ fatedAggression_passive_04_desc=Casting a Direct Skill against a target affected
 fatedAggression_passive_05_name=Focused Recharge
 fatedAggression_passive_05_desc=Casting a Direct Skill against a target affected by {0} reduces the cooldown of your {1} by {2} Seconds
 ;fatedAggression_passive_05_desc: {0} = Buff Name, {1} = Faction Cooldown, {2} = Number
+fatedAggression_passive_06_name=Rapid Aggression
+fatedAggression_passive_06_desc=Casting a Direct Skill now applies {0} stacks of {1} to each target hit
+;fatedAggression_passive_06_desc: {0} = Number, {1} = Buff Name
+fatedAggression_passive_07_name=Deadly Aggression
+fatedAggression_passive_07_desc=Your Direct attacks deal {0} More Damage against targets affected by {1} stacks of {2}
+;fatedAggression_passive_07_desc: {0} = Percentage, {1} = Number, {2} = Buff Name
 fatedDestruction_name=Fated Destruction
 fatedDestruction_desc=Your Area attacks deal {0} More Damage for each target on the field
 ;fatedDestruction_desc: {0} = Percentage
@@ -3487,6 +3716,12 @@ fatedDestruction_passive_04_desc=Casting an Area Skill reduces the cooldown of y
 fatedDestruction_passive_05_name=Reformation
 fatedDestruction_passive_05_desc=Casting an Area Skill reduces the cooldown of your {0} by {1} Seconds
 ;fatedDestruction_passive_05_desc: {0} = Faction Cooldown, {1} = Number
+fatedDestruction_passive_06_name=Echoing Destruction
+fatedDestruction_passive_06_desc=When there is only {0} target your Skills dealing Area Damage have a {1} chance to be cast {2} additional time
+;fatedDestruction_passive_06_desc: {0} = Number, {1} = Percentage, {2} = Number
+fatedDestruction_passive_07_name=Destructive Mirage
+fatedDestruction_passive_07_desc=Gain the base {0} bonus as though there is {1} additional target on the field
+;fatedDestruction_passive_07_desc: {0} = Augment Name, {1} = Number
 fatedRestoration_name=Fated Restoration
 fatedRestoration_desc=Casting a Skill restores {0} of Max HP and Barrier to the caster
 ;fatedRestoration_desc: {0} = Percentage
@@ -3505,6 +3740,12 @@ fatedRestoration_passive_04_desc=Casting an {0} restores {1} More HP and Barrier
 fatedRestoration_passive_05_name=Circle of Healing
 fatedRestoration_passive_05_desc=Casting a Skill also causes each ally to restore {0} of their Max HP and Barrier
 ;fatedRestoration_passive_05_desc: {0} = Percentage
+fatedRestoration_passive_06_name=Vigilant Protection
+fatedRestoration_passive_06_desc=Characters affected by {0} now also gain {1} All Resistance
+;fatedRestoration_passive_06_desc: {0} = Buff Name, {1} = Number
+fatedRestoration_passive_07_name=Protective Aura
+fatedRestoration_passive_07_desc=Casting a Skill grants {0} of your Max HP as Barrier to the caster and all allies
+;fatedRestoration_passive_07_desc: {0} = Percentage
 fatedProtection_name=Fated Protection
 fatedProtection_buff=Fatal Wounds
 fatedProtection_desc=When you would take fatal damage from a Direct attack gain a stack of {0} dealing that damage over {1} Seconds instead.
@@ -3516,14 +3757,20 @@ fatedProtection_passive_02_name=Agile Protection
 fatedProtection_passive_02_desc=Gain {0} More Attack Speed
 ;fatedProtection_passive_02_desc: {0} = Percentage
 fatedProtection_passive_03_name=Thorned Protection
-fatedProtection_passive_03_desc=Gain {0} More Thorns and an additional {1} More Thorns while affected by {2}
-;fatedProtection_passive_03_desc: {0} = Percentage, {1} = Percentage, {2} = Buff Name
+fatedProtection_passive_03_desc=When targeted by an attack your {0} deals {1} More Damage. Gain {2} More {0} while affected by {3}. {0} Damage dealt to {4} targets counts as Reflected {0} Damage.
+;fatedProtection_passive_03_desc: {0} = Thorns, {1} = Percentage, {2} = Percentage, {3} = Buff Name, {4} = Stunned
 fatedProtection_passive_04_name=Rapid Regeneration
 fatedProtection_passive_04_desc=Restore {0} of Max HP and Barrier on hit while affected by {1}
 ;fatedProtection_passive_04_desc: {0} = Percentage, {1} = Buff Name
 fatedProtection_passive_05_name=Daring Regeneration
 fatedProtection_passive_05_desc=Gain {0} Healing Effectiveness while affected by {1}
 ;fatedProtection_passive_05_desc: {0} = Percentage, {1} = Buff Name
+fatedProtection_passive_06_name=Last Stand
+fatedProtection_passive_06_desc=Take {0} Less Damage from {1}
+;fatedProtection_passive_06_desc: {0} = Percentage, {1} = Buff Name
+fatedProtection_passive_07_name=Impenetrable
+fatedProtection_passive_07_desc=Damage taken from attacks is reduced by {0} of your {1} value, up to a maximum of {2} of the base attack value. This effect applies before damage reductions
+;fatedProtection_passive_07_desc: {0} = Percentage, {1} = Thorns, {2} = Percentage
 fatedEcho_name=Fated Echo
 fatedEcho_desc=Your Skills apply {0} to each target hit for {1} Seconds. Targets affected by {0} have {2} of the damage dealt to them duplicated every {3} Seconds. Damage can only be duplicated once.
 ;fatedEcho_desc: {0} = Buff Name, {1} = Number, {2} = Percentage, {3} = Number
@@ -3546,6 +3793,38 @@ fatedEcho_passive_04_desc=When a target affected by {0} is hit the attacker is g
 fatedEcho_passive_05_name=Explosive Echo
 fatedEcho_passive_05_desc={0} of the damage duplicated by {1} is also dealt to all other targets on the field
 ;fatedEcho_passive_05_desc: {0} = Percentage, {1} = Buff Name
+fatedEcho_passive_06_name=Reverberation
+fatedEcho_passive_06_desc=Targets affected by {0} have {1} Less Attack Speed
+;fatedEcho_passive_06_desc: {0} = Buff Name, {1} = Percentage
+fatedEcho_passive_07_name=Deadly Echo
+fatedEcho_passive_07_desc={0} has a {1} chance to deal {2} More Damage
+;fatedEcho_passive_07_desc: {0} = Buff Name, {1} = Percentage, {2} = Percentage
+fatedReturn_name=Fated Return
+fatedReturn_desc=Your {0} damage can now Critically hit, using {1} of your Critical Damage.
+;fatedReturn_desc: {0} = Thorns, {1} = Percentage
+fatedReturn_short_desc={0} now use {1} of your Critical Damage.
+;fatedReturn_short_desc: {0} = Thorns, {1} = Percentage
+fatedReturn_passive_01_name=Critical Thorns
+fatedReturn_passive_01_desc=Gain {0} Critical Damage
+;fatedReturn_passive_01_desc: {0} = Percentage
+fatedReturn_passive_02_name=Extended Thorns
+fatedReturn_passive_02_desc=Gain {0} Thorns
+;fatedReturn_passive_02_desc: {0} = Number
+fatedReturn_passive_03_name=Rapid Thorns
+fatedReturn_passive_03_desc=Gain {0} More Attack Speed
+;fatedReturn_passive_03_desc: {0} = Percentage
+fatedReturn_passive_04_name=Lethal Reflection
+fatedReturn_passive_04_desc=When targeted by an attack your {0} deals {1} More Damage
+;fatedReturn_passive_04_desc: {0} = Thorns, {1} = Percentage
+fatedReturn_passive_05_name=Deadly Thorns
+fatedReturn_passive_05_desc=Gain {0} Thorns Multiplier
+;fatedReturn_passive_05_desc: {0} = Percentage
+fatedReturn_passive_06_name=Quick Recovery
+fatedReturn_passive_06_desc=Dealing {0} damage reduces a random Cooldown by {1} Seconds
+;fatedReturn_passive_06_desc: {0} = Thorns, {1} = Number
+fatedReturn_passive_07_name=Energetic Return
+fatedReturn_passive_07_desc=Using an {0}, or {1} Cooldown grants {2} More Thorns for {3} Seconds. This effect can stack up to {4}.
+;fatedReturn_passive_07_desc: {0} = Offensive, {1} = Faction, {2} = Percentage, {3} = Number, {4} = Number
 ;Flasks
 flaskStrength_01=Lesser
 flaskStrength_02=Minor
@@ -3561,6 +3840,8 @@ flaskCapacity_05=Huge
 flaskCapacity_06=Gigantic
 flask_ignoreCharge={0} chance to not consume Charges on use.
 ;flask_ignoreCharge: {0} = Percentage
+flask_baseEffect=Provides {0} of the effect while having insufficient charges.
+;flask_baseEffect: {0} = Percentage
 flaskOfHealing_name=Flask of Healing
 flaskOfHealing_shortName=Healing
 flaskOfHealing_desc=When a Character is damaged to below {0} HP they are instantly healed for {1} of Max HP. Can be used a maximum of {2} times per Mission Loop. Uses {3} Charges.
@@ -3617,6 +3898,67 @@ flaskOfAbrasion_name=Flask of Abrasion
 flaskOfAbrasion_shortName=Abrasion
 flaskOfAbrasion_desc=Grants each Character {0} Physical and Elemental Penetration for the Mission Loop. Uses {1} Charges.
 ;flaskOfAbrasion_desc: {0} = Number, {1} = Number
+flaskOfRetribution_name=Flask of Retribution
+flaskOfRetribution_shortName=Retribution
+flaskOfRetribution_desc=Grants each Character {0} Thorns Multiplier for the Mission Loop. Uses {1} Charges.
+;flaskOfRetribution_desc: {0} = Percentage, {1} = Number
+;Idols
+idol_group_name=Idol Group
+idol_plural=Idols
+missionIdol_plural=Mission Idols
+combatIdol_name=Combat Idol
+combatIdol_plural=Combat Idols
+rewardIdol_name=Reward Idol
+rewardIdol_pluaral=Reward Idols
+idol_name={0} Idol
+;idol_name: {0} = Idol Name
+idol_unlockText=Upgrade the {0} to {1} to unlock this Idol.
+;idol_unlockText: {0} = Upgrade Name, {1} = Upgrade Rank
+idol_levelUnlockText=Reach Level {0} with a Character to unlock this Idol.
+;diol_levelUnlockText: {0} = Number
+idol_slotUnlock=Reach Level {0} on a Character to unlock this Reward Idol slot.
+;idol_slotUnlock: {0} = Number
+;idol_unlockText: {0} = Upgrade Name, {1} = Upgrade Rank
+idol_experience_name=Experience
+idol_experience_desc=Characters gain {0} More Experience.
+;idol_experience_desc: {0} = Percentage
+idol_bossChest_name=Reward Chest
+idol_bossChest_desc=Bosses have a {0} chance to drop an additional Reward Chest
+;idol_bossChest_desc: {0} = Percentage
+idol_abyss_name=Abyss
+idol_abyss_desc=Level {0}+ Bosses have a {1} chance to drop a {2} when slain. {2} dropped by Campaign or Bonus Map Bosses will always have one of the Bosses Enchants.
+;idol_abyss_desc: {0} = Number {1} = Percentage, {2} = Item Name
+idol_relic_name=Relic
+idol_relic_desc=Level {0}+ Bosses have a {1} chance to drop {2} additional Ascendancy Relic.
+;idol_relic_desc: {0} = Number, {1} = Percentage, {2} = Number
+idol_enchant_name=Enchant
+idol_enchant_desc=Enchant Scrolls are {0} More likely to drop from Bosses. Level {1}+ Bosses will now drop random Enchant Materials.
+;idol_enchant_desc: {0} = Percentage, {1} = Number
+idol_divine_name=Divine
+idol_divine_desc=Divine Items are {0} more likely to drop from non Raid Bosses.
+;idol_divine_desc: {0} = Percentage
+idol_challenge_name=Challenge
+idol_challenge_desc=Reduces the damage dealt and increases the damage taken by Characters. Monsters drop additional Materials.
+idol_challenge_info=The Challenge Idol provides an optional hard mode. The additional Material drops are intended to facilitate early game crafting.
+idol_solo_name=Solo
+idol_soloTeam_name=Solo Team
+idol_solo_desc=Increases the damage dealt and reduces the damage taken by Characters but limits the maximum number of Characters usable in the Mission to {0}.
+;idol_solo_desc: {0} = Number
+idol_solo_info=The Solo Idol provides an optional mode for players that wish to use a single Character for Missions.
+idol_raid_name=Raid
+idol_raid_desc=Increases the number of Characters useable in the Mission to {0}.
+;idol_raid_desc: {0} = Number
+idol_raid_info=While this Idol is active, {0} and {1} completions above Monster Level {2} will not grant additional Monster Level unlocks.
+;idol_raid_info: {0} = Map Name, {1} = Map Name, {2} = Number
+idol_resurrection_name=Resurrection
+idol_resurrection_desc=When a Character is slain they are restored to {0} of Max HP and Barrier. This can occur once per Mission Loop.
+;idol_resurrection_desc: {0} = Percentage, {1} = Number
+idol_sockets_name=Sockets
+idol_sockets_desc=Equipment Items that drop from Monsters have a {0} chance to drop with the maximum number of Sockets unlocked.
+;idol_sockets_desc: {0} = Percentage
+idol_duplication_name=Duplication
+idol_duplication_desc=Equipment Item drops have a {0} chance to drop {1} additional time. This does not apply to Equipment Drops from Reward Chests or Bounty Rewards.
+;idol_duplication_desc: {0} = Percentage, {1} = Number
 ;Achievements
 achievement_general=General
 achievement_combat=Combat
@@ -3627,6 +3969,7 @@ achievement_upgrades=Upgrades
 achievement_collections=Collections
 achievement_bounties=Bounties
 achievement_endless=Endless
+achievement_secret=Secret
 achCharacterLevels_name=Hero
 achCharacterLevels_desc=Raise a Character to Level {0}.
 ;achCharacterLevels_desc: {0} = Number
@@ -4082,6 +4425,47 @@ achEndlessEcho_desc=Upgrade Fated Echo to Level {0}.
 achEndlessProtection_name=Endless Protection
 achEndlessProtection_desc=Upgrade Fated Protection to Level {0}.
 ;achEndlessProtection_desc: {0} = Number
+achEndlessReturn_name=Endless Return
+achEndlessReturn_desc=Upgrade Fated Return to Level {0}.
+;achEndlessReturn_desc: {0} = Number
+achRisenRaider_name=Risen Raider
+achRisenRaider_desc=Defeat the Risen Emperor {0} time.
+;achRisenRaider_desc= {0} = Number
+achRisenVanquisher_name=Risen Vanquisher
+achRisenVanquisher_desc=Defeat the Risen Emperor on Heroic {0} time.
+;achRisenVanquisher_desc: {0} = Number
+achSpectralRaider_name=Spectral Raider
+achSpectralRaider_desc=Defeat the Spectral Construct {0} time.
+;achSpectralRaider_desc: {0} = Number
+achSpectralVanquisher_name=Spectral Vanquisher
+achSpectralVanquisher_desc=Defeat the Spectral Construct on Heroic {0} time.
+;achSpectralVanquisher_desc: {0} = Number
+achMythicDomain_name=Mythic Domain
+achMythicDomain_desc=Upgrade the Mythic Domain to Rank {0}.
+;achMythicDomain_desc: {0} = Number
+achMythicAdventurer_name=Mythic Adventurer
+achMythicAdventurer_desc=Complete {0} Mythic Bounties.
+;achMythicAdventurer_desc: {0} = Number
+achMythicChampion_name=Mythic Champion
+achMythicChampion_desc=Complete {0} Mythic Agony Missions.
+;achMythicChampion_desc: {0} = Number
+achMythicHero_name=Mythic Hero
+achMythicHero_desc=Complete the Mythic Faction Frenzy {0} times.
+;achMythicHero_desc: {0} = Number
+achMythicRaider_name=Mythic Raider
+achMythicRaider_desc=Complete {0} different Mythic Raids.
+;achMythicRaider_desc: {0} = Number
+achPristineCollector_name=Pristine Collector
+achPristineCollecter_desc=Loot or Auto Scrap {0} different Pristine rarity Items.
+;achPristineCollector_desc: {0} = Number
+achCompletionist_name={0} Completionist
+;achCompletionist_name: {0} = Achievement Name
+achResearchCompletionist_desc=Fully Research {0} different Items.
+;achResearchCompletionist_desc: {0} = Number
+achResearchEnthusiast_name=Research Enthusiast
+achTormentVanquisher_name=Torment Vanquisher
+achTormentVanquisher_desc=Clear the Realm of Torment at Monster Level {0}.
+;achTormentVanquisher_desc: {0} = Number
 ;Tools
 profession_mining=Mining
 profession_forestry=Forestry
@@ -4147,6 +4531,8 @@ barracks_rankText_02=Unlock the {0} setting for {1} and additional {2} options.
 ;barracks_rankText_02: {0} = Auto Cast, {1} = Skill Types, {2} = Character Tactics
 barracks_upgradeText=Upgrade the {0} to unlock more Tactics options.
 ;barracks_upgradeText: {0} = Barracks
+barracks_rankText_03=Unlock the {0} setting for {1} and additional {2} options. Unlock access to {3}.
+;barracks_rankText_03: {0} = Auto Cast, {1} = Skill Types, {2} = Character Tactics, {3} = Mission Idols
 professionHall_name=Profession Hall
 professionHall_rankText_01=Unlock the {0}, {1}, and {2} Upgrade Buildings.
 ;professionHall_rankText_01: {0} = Building Name, {1} = Building Name, {2} = Building Name
@@ -4183,8 +4569,8 @@ mapRoom_rankText_02=Increases {0} by {1}.
 mapRoom_rankText_03=Unlocks new {0} Upgrades that grant improved rewards.
 ;mapRoom_rankText_03: {0} = Map Expertise
 ancientReliquary_name=Ancient Reliquary
-ancientReliquary_rankText_01=Grants a {0} chance to find a Bonus Stage after completing a Mission Stage. Bonus Stages contain a {1} that if slain in time will drop {2} item of {3} or better quality. Unlocks new mission expertise upgrades.
-;ancientReliquary_rankText_01: {0} = Percentage, {1} = Monster Name, {2} = Number, {3} Rarity Name
+ancientReliquary_rankText_01={0} and {1} gain a {2} chance to find a Bonus Stage after completing a Mission Stage. Bonus Stages contain a {3} that if slain in time will drop {4} item of {5} or better quality. Unlocks new mission expertise upgrades.
+;ancientReliquary_rankText_01: {0} Campaign Maps, {1} = Bonus Maps, {2} = Percentage, {3} = Monster Name, {4} = Number, {5} Rarity Name
 ancientReliquary_rankText_02=Grants an additional {0} chance to find a Bonus Stage after completing a Mission Stage.
 ;ancientReliquary_rankText_02: {0} = Percentage
 ancientReliquary_rankText_03=When a {0} is slain it will drop an additional {1} item of {2} or better quality.
@@ -4262,8 +4648,10 @@ domainOfAgony_rankText_01=Unlocks the ability to run {0} from the Mission Menu. 
 ;domainOfAgony_rankText_01: {0} = Agony Missions, {1} = Craft Name, {2} = Blacksmith
 domainOfAgony_rankText_02=Unlocks an additional {0} {1} Slots.
 ;domainOfAgony_rankText_02: {0} = Number, {1} = Agony Mission
+domainOfAgony_rankText_04=Gain {0} More {1} and {2} from {3}.
+;domainOfAgony_rankText_04: {0} = Percentage, {1} = Material, {2} = Material, {3} = Mission Name
 fortress_name=Fortress
-fortress_unlockText=Unlocks after upgrading the {0} to {1} and defeating an {2}. {3} can be found in {4} starting at {5}+
+fortress_unlockText=Unlocks after upgrading the {0} to {1} and defeating an exclusive {2}. {3} can be found in {4} starting at {5}+
 ;fortress_unlockText: {0} = Building Name, {1} = Rank, {2} = Agony Boss, {3} = Agony Bosses, {4} = Agony Missions, {5} = Agony Level
 fortress_rankText_01={0} Items now roll with a minimum of {1} {0} Attributes.
 ;fortress_rankText_01: {0} = Number, {1} = Number
@@ -4316,6 +4704,10 @@ itemVault_rankText_01=Unlocks the {0} which can be used to store a large number 
 ;itemVault_rankText_01: {0} = Vault, {1} = Gems
 itemVault_rankText_02=Unlocks the ability to store {0} within the {1}.
 ;itemVault_rankText_02: {0} = Ascendancy Relics, {1} = Vault
+itemVault_rankText_04=Unlocks {0}, granting the ability to generate new copies of an Item once enough copies have been looted or Auto Scrapped. Diamond Materials can now be found from slaying {1}.
+;itemVault_rankText_04: {0} = Item Research, {1} = Bosses
+itemVault_rankText_05=Unlocks the {0} craft at the {1}
+;itemVault_rankText_05: {0} = Recipe Name, {1} = Blacksmith
 pinnacle_name=Pinnacle
 pinnacle_unlockText=Unlocks after completing the {0}.
 ;pinnacle_unlockText: {0} = Mission Name
@@ -4323,6 +4715,15 @@ pinnacle_rankText_01=Grants access to {0} Missions.
 ;pinnacle_rankText_01: {0} = Endless Mode
 pinnacle_rankText_02=Gain {0} More {1} experience from {2} Missions.
 ;pinnacle_rankText_02: {0} = Percentage, {1} = Fated Augment, {2} = Endless Mode
+mythicDomain_name=Mythic Domain
+mythicDomain_unlockText=Unlocks after completing the {0} and {1} Raids on {2} difficulty.
+;mythicDomain_unlockText: {0} = Raid Name, {1} = Raid Name, {2} = Difficulty
+mythicDomain_rankText_01=Unlocks a new {0} {1} Mission. Increases the maximum possible {2} and {3} level for equipment by {4}.
+;mythicDomain_rankText_01: {0} = Mission Difficulty, {1} = Mission Name, {2} = Paragon, {3} = Reinforcement, {4} = Number
+mythicDomain_rankText_02=Unlocks a new {0} {1} Mission. Gain {2} More {3} Materials and Item drops.
+;mythicDomain_rankText_02: {0} = Mission Difficulty, {1} = Mission Name, {2} = Percentage, {3} = Rarity
+mythicDomain_rankText_04=Unlocks a new {0} difficulty for {1} Missions. Gain {2} More {3} Materials an Item drops.
+;mythicDomain_rankText_04: {0} = Mission Difficulty, {1} = Mission Name, {2} = Percentage, {3} = Rarity
 ;Monsters
 rat_name=Rat
 wolf_name=Wolf
@@ -4479,7 +4880,12 @@ serpentCaller=Serpent Caller
 serpentCaller_desc=A swarm of serpents threatens to overwhelm the Grasslands.
 stormCaller=Storm Caller
 stormCaller_desc=A new power rises in the Lightning Peaks.
+risenEmperor=Risen Emperor
+risenEmperor_desc=A dark force has engulfed the Dragons Lair.
+risenHound=Risen Hound
 tempestSwarm=Tempest Swarm
+spectralConstruct=Spectral Construct
+spectralConstruct_desc=Necrotic energy still lingers in the Ancient Tomb.
 gauntlet=Gauntlet
 gauntlet_desc=Gauntlet allows you to fight multiple Raid Bosses in sequence.
 azureWarlock=Azure Warlock
@@ -4511,6 +4917,7 @@ cabalCleaver=Cabal Cleaver
 cabalGrunt=Cabal Grunt
 azureCaptain=Azure Captain
 azureGuard=Azure Guard
+pristineDummy=Pristine Dummy
 ;Monster Abilities
 ailmentAbility_desc={0} applies a stack of {1} to each target hit, dealing {2} Weapon Damage over {3} Seconds.
 ;ailmentAbility_desc: {0} = Skill Name, {1} = Ailment Type, {2} = Percentage, {3} = Number
@@ -5150,11 +5557,57 @@ stormSwipe_desc={0} applies {1} of the damage dealt to the primary target to {2}
 ;stormSwipe_desc: {0} = Skill Name, {1} = Percentage, {2} = Number, {3} = Percentage, {4} = Stunned
 stormLash_name=Storm Lash
 stormCall_name=Storm Call
-stormCall_desc={0} Summons up to {1} {2} to aid the caster if there are less than {3} on the field.
+stormCall_desc={0} summons up to {1} {2} to aid the caster if there are less than {3} on the field.
 ;stormCall_desc: {0} = Skill Name, {1} = Number, {2} = Monster Name, {3} = Number
 stormImbue_name=Storm Imbue
 stormImbue_desc={0} grants {1} More Attack Speed and {2} More Damage to the {3}.
 ;stormImbue_desc: {0} = Skill Name, {1} = Percentage, {2} = Percentage, {3} = Monster Name
+stormImbue_buff_desc=When slain, remove {0} stacks of {1} from the {2}.
+;stormImbue_buff_desc: {0} = Number, {1} = Buff Name, {2} = Monster Name
+loyalStrike_name=Loyal Strike
+loyalStrike_desc={0} grants {1} stack of {2} to the {3}. {0} reduces the targets Armour by {4}. Stacks up to {5}. Lasts {6} Seconds.
+;loyalStrike_desc: {0} = Skill Name, {1} = Number, {2} = Buff Name, {3} = Monster Name, {4} = Percentage, {5} = Number, {6} = Number
+loyalStrike_heroic_desc={0} grants {1} stacks of {2} to the {3}. {0} reduces the targets Armour by {4}. Stacks up to {5}. Lasts {6} Seconds.
+;loyalStrike_heroic_desc: {0} = Skill Name, {1} = Number, {2} = Buff Name, {3} = Monster Name, {4} = Percentage, {5} = Number, {6} = Number
+loyalProtector_name=Loyal Protector
+loyalProtector_desc=Removes {0} stacks of {1} from the {2} when slain.
+;loyalProtector_desc: {0} = Number, {1} = Buff Name, {2} = Monster Name
+risenProtection_name=Risen Protection
+risenProtection_desc_01=Causes {0} to deal additional {1} damage.
+;risenProtection_desc_01: {0} = Skill Name, {1} = Thorns
+risenProtection_desc_02=Removes {0} stacks when a {1} is slain.
+;risenProtection_desc_02: {0} = Number, {1} = Monster Name
+vengefulStrike_name=Vengeful Strike
+vengefulStrike_desc={0} deals {1} additional {2} damage to the target for each active stack of {3}.
+;vengefulStrike_desc: {0} = Skill Name, {1} = Number, {2} = Thorns, {3} = Buff Name
+vengefulRoar_name=Vengeful Roar
+vengefulRoar_desc={0} deals {1} additional {2} damage to each target hit for active stack of {3}. Hits {4} targets.
+;vengefulRoar_desc: {0} = Skill Name, {1} = Number, {2} = Thorns, {3} = Buff Name, {4} = Number
+risenCall_name=Risen Call
+risenCall_desc={0} summons up to {1} {2} to aid the caster if there are less than {3} on the field.
+;risenCall_desc: {0} = Skill Name, {1} = Number, {2} = Monster Name, {3} = Number
+necroticShield_name=Necrotic Shield
+necroticShield_desc={0} grants the caster {1} of their Max HP as Barrier. If the Barrier shield is not removed in {2} Seconds it explodes, dealing {3} Weapon Damage to all targets. Hits {4} times.
+;necroticShield_desc: {0} = Skill Name, {1} = Percentage, {2} = Number, {3} = Percentage, {4} = Number
+necroticShield_buffDesc=Deals massive damage upon expiration if the caster has Barrier.
+pristineBlessing_name=Pristine Blessing
+pristineBlessing_desc=Grants a powerful buff to all Characters when slain.
+spectralArmour_name=Spectral Armour
+spectralArmour_desc_01=Lose {0} stack of {1} when hit with an attack.
+;spectralArmour_desc_01: {0} = Number, {1} = Buff Name
+spectralArmour_desc_02=Upon losing all stacks of {0}:
+;spectralArmour_desc_02: {0} = Buff Name
+spectralArmour_desc_03={0} takes {1} More Damage for {2} Seconds.
+;spectralArmour_desc_03: {0} = Monster Name, {1} = Percentage, {2} = Number
+spectralArmour_desc_04=All stacks of {0} are removed.
+;spectralArmour_desc_04: {0} = Buff Name
+spectralWeakness_name=Spectral Weakness
+spectralSwiftness_name=Spectral Swiftness
+spectralGrasp_name=Spectral Grasp
+spectralGrasp_desc={0} applies a stack of {1} to the caster, granting {2} More Attack Speed.
+;spectralGrasp_desc: {0} = Skill Name, {1} = Buff Name, {2} = Percentage
+spectralCrush_name=Spectral Crush
+spectralSwipe_name=Spectral Swipe
 ;Skills
 quickSlash_name=Quick Slash
 quickSlash_desc=A fast but weak melee attack
@@ -5256,9 +5709,9 @@ sunder_passive_03_desc=Each stack of {0} reduces the targets Armour by an additi
 sunder_passive_04_name=Exposed Defences
 sunder_passive_04_desc={0} gains {1} maximum stacks
 ;sunder_passive_04_desc: {0} = Skill Name, {1} = Number
-sunder_passive_05_name=Increased Duration
-sunder_passive_05_desc={0} gains an additional {1} Seconds duration
-;sunder_passive_05_desc: {0} = Skill Name, {1} = Number
+sunder_passive_05_name=Regenerative Strike
+sunder_passive_05_desc={0} grants {1} of Max HP on hit
+;sunder_passive_05_desc: {0} = Skill Name, {1} = Percentage
 sunder_passive_06_name=Layered Assault
 sunder_passive_06_desc={0} has a {1} chance to apply {2} additional stack of {3}
 ;sunder_passive_06_desc: {0} = Skill Name, {1} = Percentage, {2} = Number, {3} = Skill Name
@@ -5588,9 +6041,9 @@ disable_passive_03_desc=Each stack of {0} reduces the targets Direct Damage by a
 disable_passive_04_name=Critical Weakness
 disable_passive_04_desc={0} gains {1} maximum stacks
 ;disable_passive_04_desc: {0} = Skill Name, {1} = Number
-disable_passive_05_name=Increased Duration
-disable_passive_05_desc={0} gains an additional {1} Seconds duration
-;disable_passive_05_desc: {0} = Skill Name, {1} = Number
+disable_passive_05_name=Exhaustion
+disable_passive_05_desc={0} causes the target to deal {1} Less Area Damage
+;disable_passive_05_desc: {0} = Skill Name, {1} = Percentage
 disable_passive_06_name=Hamstring
 disable_passive_06_desc={0} has a {1} chance to apply {2} stacks of {3} on hit
 ;disable_passive_06_desc: {0} = Skill Name, {1} = Percentage, {2} = Number, {3} = Skill Name
@@ -5604,10 +6057,6 @@ explosiveShot_name=Explosive Shot
 explosiveShot_desc=A high powered explosive blast that has a chance to ignite the target
 explosiveShot_bonus_01={0} chance to {1} the target for {2} Weapon Damage over {3} Seconds.
 ;explosiveShot_bonus_01: {0} = Percentage, {1} = Ignite, {2} = Percentage, {3} = Number
-explosiveShot_bonus_02={0} chance to {1} the target for {2} Weapon Damage over {3} Seconds. Hits {4} targets.
-;explosiveShot_bonus_02: {0} = Percentage, {1} = Ignite, {2} = Percentage, {3} = Number, {4} = Number
-explosiveShot_bonus_03=Hits {0} targets.
-;explosiveShot_bonus_03: {0} = Number
 explosiveShot_passive_01_name=Shock and Awe
 explosiveShot_passive_01_desc={0} deals {1} More Damage to targets above {2} HP or below  {3} HP
 ;explosiveShot_passive_01_desc: {0} = Skill Name, {1} = Percentage, {2} = Percentage, {3} = Percentage
@@ -5756,7 +6205,7 @@ bladeFlurry_passive_02_name=Guillotine
 bladeFlurry_passive_02_desc={0} deals {1} More Damage to targets under {2} HP
 ;bladeFlurry_passive_02_desc: {0} = Skill Name, {1} = Percentage, {2} = Percentage
 bladeFlurry_passive_03_name=Reinvigorate
-bladeFlurry_passive_03_desc=When {0} deals a Critical Strike its Cooldown is reduced by {1} Seconds
+bladeFlurry_passive_03_desc=When {0} hits a target its Cooldown is reduced by {1} Seconds
 ;bladeFlurry_passive_03_desc: {0} = Skill Name, {1} = Number
 bladeFlurry_passive_04_name=Chilling Fury
 bladeFlurry_passive_04_desc={0} now deals {1} Damage and applies {2} to each target hit for {3} Seconds
@@ -5904,7 +6353,7 @@ cripplingPoison_passive_04_name=Alchemical Demise
 cripplingPoison_passive_04_desc={0} and {1} duration is increased by {2} Seconds
 ;cripplingPoison_passive_04_desc: {0} = Shock, {1} = Chill, {2} = Number
 cripplingPoison_passive_05_name=Press the Advantage
-cripplingPoison_passive_05_desc=Slaying a target affected by {0} grants {1} More Damage to all allies for each remaining stack. Last {2} Seconds
+cripplingPoison_passive_05_desc=Slaying a target affected by {0}, or reapplying {0}, grants {1} More Damage to all allies for each remaining stack. Last {2} Seconds
 ;cripplingPoison_passive_05_desc: {0} = Skill Name, {1} = Percentage, {2} = Number
 cripplingPoison_passive_06_name=Equilibrium
 cripplingPoison_passive_06_desc=Each time a stack of {0} is removed its Cooldown is reduced by {1} Seconds
@@ -6276,7 +6725,7 @@ stasis_passive_06_name=Equilibrium
 stasis_passive_06_desc=Each time a stack of {0} is removed its Cooldown is reduced by {1} Seconds
 ;stasis_passive_06_desc: {0} = Skill Name, {1} =Number
 stasis_passive_07_name=Press the Advantage
-stasis_passive_07_desc=Slaying a target while {0} is active grants {1} More Damage to all allies for each remaining stack. Lasts {2} Seconds
+stasis_passive_07_desc=Slaying a target affected by {0}, or reapplying {0}, grants {1} More Damage to all allies for each remaining stack. Lasts {2} Seconds
 ;stasis_passive_07_desc: {0} = Skill Name, {1} = Percentage, {2} = Number
 stasis_passive_08_name=Lingering Stasis
 stasis_passive_08_desc=Each time the target attacks there is a {0} chance a {1} stack is not removed
@@ -6701,8 +7150,8 @@ revival_passive_01_name=Powerful Revival
 revival_passive_01_desc={0} now restores an additional {1} of Max HP and Barrier
 ;revival_passive_01_desc: {0} = Skill Name, {1} = Percentage
 revival_passive_02_name=Rapid Reanmination
-revival_passive_02_desc=When a {0} is slain the cooldown of {1} is reduced by {2} Seconds
-;revival_passive_02_desc: {0} = Boss, {1} = Skill Name, {2} = Number
+revival_passive_02_desc=When a target is slain the cooldown of {0} is reduced by {1} Seconds
+;revival_passive_02_desc: {0} = Skill Name, {1} = Number
 revival_passive_03_name=Protective Aura
 revival_passive_03_desc=When {0} restores an ally to life all allies take {1} Less Damage for {2} Seconds
 ;revival_passive_03_desc: {0} = Skill Name, {1} = Percentage, {2} = Number
@@ -6823,27 +7272,31 @@ bountyPassive_nemesisChance_desc=Increases the chance for each {0} to contain {1
 ;Enchants
 enchant_attribute_desc=Grants {0} {1}
 ;enchant_attribute_desc_desc: {0} = Percentage, {1} = Attribute Name
+enchant_mythic_name=Mythic {0}
+;enchant_mythic_name: {0} = Enchant Name
 enchant_censure_name=Censure
 enchant_endure_name=Endure
 enchant_purify_name=Purify
 enchant_purify_desc=Critical hits remove a stack of {0}
 ;enchant_purify_desc: {0} = Attribute Name
+enchant_purify_mythicDesc=Critical hits remove {0} stacks of {1}
+;enchant_purify_mythicDesc: {0} = Number, {1} = Attribute Name
 enchant_blessed_name=Blessed
-enchant_blessed_desc=Critical Strike chance over {0} now provides a chance to Double Crit
+enchant_blessed_desc=Critical Strike chance over {0} now provides a chance to Double Crit.
 ;enchant_blessed_desc: {0} = Percentage
 enchant_overwhelm_name=Overwhelm
 enchant_purpose_name=Purpose
-enchant_purpose_desc=Grants {0} Less Health and {1} More Barrier. Max Barrier is now uncapped by HP
+enchant_purpose_desc=Grants {0} Less Health and {1} More Barrier. Your Max Barrier attribute is now uncapped by your Max HP
 ;enchant_purpose_desc: {0} = Percentage, {1} = Percentage
 enchant_devotion_name=Devotion
-enchant_devotion_desc=Health Regeneration now applies to Barrier instead
+enchant_devotion_desc=Health Regeneration now applies to Barrier instead.
 enchant_defiance_name=Defiance
 enchant_defiance_desc=Wearer cannot take more than {0} of Max HP in a single hit. This effect can only occur once every {1} Seconds
 ;enchant_defiance_desc: {0} = Percentage, {1} = Number
 enchant_thrash_name=Thrash
 enchant_thrash_desc={0} chance when you cast a Skill to trigger an additional use of your Default Attack.
 enchant_rebirth_name=Rebirth
-enchant_rebirth_desc=Wearer has a {0} chance on taking fatal damage to heal to {1} of Max HP
+enchant_rebirth_desc=Wearer has a {0} chance on taking fatal damage to heal to {1} of Max HP and Max Barrier
 ;enchant_rebirth_desc: {0} = Percentage, {1} = Percentage
 enchant_envy_name=Envy
 enchant_envy_desc=Dealing Direct Damage with a {0} has a {1} chance to steal a buff from the target
@@ -6880,10 +7333,10 @@ enchant_mend_name=Mend
 enchant_amplify_name=Amplify
 enchant_wither_name=Wither
 enchant_refresh_name=Refresh
-enchant_refresh_desc=Heal for {0} of Max HP when {1}
+enchant_refresh_desc=Heal for {0} of Max HP and Max Barrier when {1}
 ;enchant_refresh_desc: {0} = Percentage, {1} = Stunned
 enchant_coalesce_name=Coalesce
-enchant_coalesce_desc=Deal {0} More Damage for each {1} item equipped
+enchant_coalesce_desc=Deal {0} More Damage for each {1} item equipped.
 ;enchant_coalesce_desc: {0} = Percentage, {1} = Rarity Name
 enchant_circumvent_name=Circumvent
 enchant_butcher_name=Butcher
@@ -6894,8 +7347,8 @@ enchant_slaughter_name=Slaughter
 enchant_slaughter_desc=Deal {0} More Damage to Bosses
 ;enchant_slaughter_desc: {0} = Percentage
 enchant_expedient_name=Expedient
-enchant_expedient_desc=Reduces the number of Non Boss Stages each Mission has by {0}
-;enchant_expedient_desc: {0} = Number
+enchant_expedient_desc=Reduces the number of non Boss stages each Mission has by {0}. The number of stages cannot be reduced below {1}
+;enchant_expedient_desc: {0} = Number, {1} = Number
 enchant_covet_name=Covet
 enchant_covet_desc=Grants {0} Fortune
 ;enchant_covet_desc: {0} = Percentage
@@ -6912,11 +7365,13 @@ enchant_bruiser_name=Bruiser
 enchant_bruiser_desc=Grants {0} Less Attack Speed and {1} More Damage
 ;enchant_bruiser_desc: {0} = Percentage, {1} = Percentage
 enchant_rebound_name=Rebound
-enchant_rebound_desc=Deal {0} Skill Damage to an attacker when hit by Non DoT Direct Damage
-;enchant_rebound_desc: {0} = Percentage
+enchant_rebound_desc=Deal {0} Skill Damage to an attacker when hit by Non DoT Direct Damage. Grants {1} More Thorns.
+;enchant_rebound_desc: {0} = Percentage, {1} = Percentage
 enchant_necrotic_name=Necrotic
-enchant_necrotic_desc=Applies {0} stack of {1} to the target granting {2} Healing Effectiveness for {3} Seconds. Max {4} stacks
+enchant_necrotic_desc=Applies {0} stack of {1} to the target, granting {2} Healing Effectiveness for {3} Seconds. Max {4} stacks
 ;enchant_necrotic_desc: {0} = Number, {1} = Enchant Name, {2} = Percentage, {3} = Number, {4} = Number
+enchant_necrotic_mythicDesc=Applies {0} stacks of {1} to the target, granting {2} Healing Effectiveness for {3} Seconds. Max {4} stacks
+;enchant_necrotic_mythicDesc: {0} = Number, {1} = Enchant Name, {2} = Percentage, {3} = Number, {4} = Number
 enchant_onslaught_name=Onslaught
 enchant_onslaught_desc={0} chance when you cast a Default Attack to reset the active Offensive Cooldown
 ;enchant_onslaught_desc: {0} = Percentage
@@ -6940,7 +7395,7 @@ enchant_combo_desc=Using a Default Attack grants a stack of {0}. When using an O
 ;enchant_combo_desc: {0} = Combo, {1} = Percentage, {2} = Number
 enchant_combo_buffDesc=Gaining power...
 enchant_brazen_name=Brazen
-enchant_brazen_desc=Double Damage beyond {0} is converted to Triple Damage
+enchant_brazen_desc=Double Damage beyond {0} is converted to Triple Damage.
 ;enchant_brazen_desc: {0} = Percentage
 enchant_ferocity_name=Ferocity
 enchant_ferocity_desc=Gain {0} More Attack Speed. While affected by the {1} Enchant gain {2} More Attack Speed instead.
@@ -6964,8 +7419,8 @@ enchant_recoil_name=Recoil
 enchant_recoil_desc=Gain {0} More Thorns for each {1} Armour / Evasion Rating or {2} Resistance Rating you have, up to a max of {3} More Thorns.
 ;enchant_recoil_desc: {0} = Percentage, {1} = Number, {2} = Number, {3} = Percentage
 enchant_reprisal_name=Reprisal
-enchant_reprisal_desc=Your attacks cause each target hit to take {0} of your Thorns Damage
-;enchant_reprisal_desc: {0} = Percentage
+enchant_reprisal_desc={0} chance for your Skills to deal {1} of your Thorns Damage split between each target hit.
+;enchant_reprisal_desc: {0} = Percentage, {1} = Percentage
 ;Bonus Enchants
 enchant_lightningTalisman_desc=Your Attacks have a {0} chance to {1} the target for {2} Seconds.
 ;enchant_lightningTalisman_desc: {0} = Percentage, {1} = Shock, {2} = Number
@@ -6985,12 +7440,12 @@ enchant_conductingPlate_lightningRod=Lightning Conductor
 enchant_conductingPlate_lightningRod_desc=Deals additional Skill Damage each time you use a Skill
 enchant_conductingPlate_desc={0} chance on Critical Strike to gain the {1} effect. {1} causes your Skills to deal {2} Skill Damage to all targets. Lasts {3} Seconds.
 ;enchant_conductingPlate_desc: {0} = Percentage, {1} = Lightning Rod, {2} = Percentage, {3} = Number
-enchant_blisteringBand_desc={0} chance on Critical Strike to remove a stack of {1} from the caster.
-;enchant_blisteringBand_desc: {0} = Percentage, {1} = Bleed
-enchant_nullifyingBand_desc={0} chance on Critical Strike to remove a stack of {1} from the caster.
-;enchant_nullifyingBand_desc: {0} = Percentage, {1} = Poison
-enchant_extinguishingBand_desc={0} chance on Critical Strike to remove a stack of {1} from the caster.
-;enchant_extinguishingBand_desc: {0} = Percentage, {1} = Ignite
+enchant_masteryBand_desc=Your Skills gain {0} Mastery Levels.
+;enchant_masteryBand_desc: {0} = Number
+enchant_alchemistsBand_desc=Gain {0} Flask Effect. The wearer does not consume Flask Charges.
+;enchant_alchemistsBand_desc: {0} = Percentage
+enchant_extinguishingBand_desc={0} chance on Critical Strike to remove a stack of {1}, {2}, and {3} from the wearer.
+;enchant_extinguishingBand_desc: {0} = Percentage, {1} = Bleed, {2} = Posion, {3} = Ignite
 enchant_lucidSash_desc=Your Attacks deal {0} More Damage to targets unaffected by {1}, unaffected by {2}, and unaffected by {3}.
 ;enchant_lucidSash_desc: {0} = Percentage, {1} = Bleed, {2} = Poison, {3} = Ignite
 enchant_helmOfCommand_desc=Your Attacks deal {0} More Damage for each unique Debuff on the target up to a max of {1}.
@@ -7007,9 +7462,10 @@ enchant_malediction_desc=Your Attacks have a {0} chance to apply a random {1} to
 ;enchant_malediction_desc: {0} = Percentage, {1} = Curse
 enchant_malady_desc=Your Attacks gain {0} Critical Chance against targets affected by {1}, {2}, or {3}.
 ;enchant_malady_desc: {0} = Percentage, {1} = Bleed, {2} = Poison, {3} = Ignite
-enchant_grimReapers_desc=Slaying a Boss resets the Cooldown of your {0}.
-;enchant_grimReapers_desc: {0} = Offensive Cooldown
-enchant_reaversShield_desc=Your attacks bypass the targets base Armour. Armour Penetration still applies after this effect.
+enchant_grimReapers_desc=Your {0} recover {1} faster.
+;enchant_grimReapers_desc: {0} = Faction Cooldowns, {1} = Percentage
+enchant_reaversShield_desc=If the target has greater than {0} Armour Rating your attacks bypass it, otherwise your attacks deal {1} More Damage. Armour Penetration applies after this effect.
+;enchant_reaversShield_desc: {0} = Number, {1} = Percentage
 enchant_ringOfManipulation_desc=Your attacks gain {0} Double Damage against targets below {1} Max HP.
 ;enchant_ringOfManipulation_desc: {0} = Percentage, {1} = Percentage
 enchant_spiderSilkWraps_webbed=Webbed
@@ -7017,7 +7473,7 @@ enchant_spiderSilkWraps_desc=Grants your attacker {0} Less Attack Speed for {1} 
 ;enchant_spiderSilkWraps_desc: {0} = Percentage, {1} = Number
 enchant_vampiricBrace_desc=Your attacks restore {0} of Max HP for each Debuff on the target.
 ;enchant_vampiricBrace_desc: {0} = Percentage
-enchant_coldsteelPlates_desc=When you drop below {0} HP apply {1} to all targets for {2} Seconds. This effect can only occur once per Mission Loop.
+enchant_coldsteelPlates_desc=When you drop below {0} HP apply {1} to all targets for {2} Seconds.
 ;enchant_coldsteelPlates_desc: {0} = Percentage, {1} = Stun, {2} = Number
 enchant_shadowscaleGuards_desc=When you {0} or {1} an Area Attack reduce the Cooldown of your {2} by {3} Second.
 ;enchant_shadowscaleGuards_desc: {0} = Dodge, {1} = Evade, {2} = Offensive Cooldown, {3} = Number
@@ -7028,7 +7484,7 @@ enchant_obsidianStompers_desc=Your Attacks deal {0} More Damage while affected b
 ;enchant_obsidianStompers_desc: {0} = Percentage, {1} = Curse
 enchant_flurryCloak_desc={0} chance when casting an {1} that the Cooldown is instantly reset.
 ;enchant_flurryCloak_desc: {0} = Percentage, {1} = Offensive Cooldown
-enchant_cloakOfPurity_desc=Restore {0} of Max HP when a stack of {1}, {2}, or {3} is applied to the wearer.
+enchant_cloakOfPurity_desc=Restore {0} of Max HP and Max Barrier when a stack of {1}, {2}, or {3} is removed or expires from the wearer.
 ;enchant_cloakOfPurity_desc: {0} = Percentage, {1} = Bleed, {2} = Poison, {3} = Ignite
 enchant_clockwork_heart=Gain {0} Healing Effectiveness while below {1} HP.
 ;enchant_clockwork_heart: {0} = Percentage, {1} = Percentage
@@ -7045,7 +7501,7 @@ enchant_wildfirePauldrons_wildfire=Wildfire
 enchant_wildfirePauldrons_desc=Applying a stack of {0} to the target grants {1} Attack Speed for {2} Seconds. This effect can stack up to {3} times.
 ;enchant_wildfirePauldrons_desc: {0} = Ignite, {1} = Percentage, {2} = Number, {3} = Number
 enchant_lordsEmbrace_lordsResistance=Lord's Resistance
-enchant_lordsEmbrace_desc=When hit by an attack gain {0} Resistance to each Damage Type of the attack. This effect is overwritten each time your are hit.
+enchant_lordsEmbrace_desc=When targeted by an attack gain {0} Resistance to each Damage Type of the attack. This effect is overwritten each time you are targeted.
 ;enchant_lordsEmbrace_desc: {0} = Number
 enchant_glimpse_desc=Your Attacks gain {0} more value from {1} against targets affected by {2}.
 ;enchant_glimpse_desc: {0} = Percentage, {1} = Lightning Damage, {2} = Shock
@@ -7071,8 +7527,8 @@ enchant_dextralHandcannon_desc=Gain {0} More Attack Speed. Gain {1} Critical Cha
 ;enchant_dextralHandcannon_desc: {0} = Percentage, {1} = Percentge, {2} = Item Name
 enchant_toxicBolter_desc=Your Skills apply a stack of {0} to the target dealing {1} Skill Damage over {2} Seconds.
 ;enchant_toxicBolter_desc: {0} = Poison, {1} = Percentage, {2} = Number
-enchant_frozenCape_desc=Your Attacks ignore the targets {0}. This effect works in conjunction with {1}.
-;enchant_frozenCape_desc: {0} = Attribute Name, {1} = Attribute Name
+enchant_frozenCape_desc=If the target has greater than {0} {1} your attacks bypass it, otherwise your attacks deal {2} More {3} Damage. {4} applies after this effect.
+;enchant_frozenCape_desc: {0} = Number, {1} = Attribute Name, {2} = Percentage, {3} = Damage Type, {4} = Attribute Name
 enchant_bandOfTheElements_desc=When you apply a stack of {0} to the target you have a {1} chance to also apply {2} and {3} for {4} Seconds.
 ;enchant_bandOfTheElements_desc: {0} = Ignite, {1} = Percentage, {2} = Shock, {3} = Chill, {4} = Number
 enchant_ornateWarhorn_desc=Your Attacks gain {0} Double Damage for each ailment the target is affected by.
@@ -7083,7 +7539,7 @@ enchant_orcishWarblade_desc=When a Monster is slain your next Attack deals {0} M
 ;enchant_orcishWarbalde_desc: {0} = Percentage
 enchant_shadowSteps_desc=Gain {0} Dodge Chance each time you are hit by an Attack. Lose all bonus Dodge Chance when you {1} an Attack.
 ;enchant_shadowSteps_desc: {0} = Percentage, {1} = Dodge
-enchant_shimmerShroud_desc=Take {0} Less Damage from Monsters affected by another Character {1}.
+enchant_shimmerShroud_desc=Take {0} Less Damage from Monsters affected by another Characters {1}.
 ;enchant_shimmerShroud_desc: {0} = Percentage, {1} = Taunt
 enchant_bandOfLapidary_desc=Contributes {0} towards each Gem Set Bonus.
 ;enchant_bandOfLapidary_desc: {0} = Number
@@ -7134,10 +7590,12 @@ enchant_polishedFang_desc=Your Critical Strikes restore {0} Max HP
 ;enchant_polishedFang_desc: {0} = Percentage
 enchant_decayingFragment_desc=Your Damage over Time effects have {0} reduced {1} causing them to deal Damage faster
 ;enchant_decayingFragment_desc: {0} = Percentage, {1} = Attribute Name
+enchant_berylCore_desc=You have a {0} chance to deal {1} More {2} Damage
+;enchant_berylCore_desc: {0} = Percentage, {1} = Percentage, {2} = Thorns
 enchant_scorchingBand_desc=Casting a Skill against a target affected by {0} has a {1} chance to instantly deal {2} of the remaining {0} damage, up to a maximum of {3} Skill Damage. No {0} stacks are removed
 ;enchant_scorchingBand_desc: {0} = Ignite, {1} = Percentage, {2} = Percentage, {3} = Percentage
-enchant_obsidianPendant_desc=Your Attacks have a {0} chance to ignore the targets Resistances. This effect works in conjunction with Penetration Attributes
-;enchant_obsidianPendant_desc: {0} = Percentage
+enchant_obsidianPendant_desc=If the target has greater than {0} of a relevant Resistance your attacks have a {1} chance to bypass it, otherwise your attacks deal {2} More Damage. Penetration is applied after this effect
+;enchant_obsidianPendant_desc: {0} = Number, {1} = Percentage, {2} = Percentage
 enchant_vermillionBand_desc=Your {0} attribute is now equal to the highest of your {1}, {2}, or {3} attributes
 ;enchant_vermillionBand_desc: {0} = Attribute Name, {1} = Attribute Name, {2} = Attribute Name, {3} = Attribute Name
 enchant_disintegrationBand_desc=Your Skills apply a stack of {0} to each target hit, dealing {1} Skill Damage over {2} Seconds
@@ -7156,7 +7614,7 @@ enchant_hydrascaleBoots_desc=Your attacks gain {0} More value from your {1} attr
 ;enchant_hydrascaleBoots_desc: {0} = Percentage, {1} = Attribute Name
 enchant_cuttingEdge_desc=Your Skills apply a stack of {0} to each target hit, dealing {1} Skill Damage over {2} Seconds
 ;enchant_cuttingEdge_desc: {0} = Ignite, {1} = Percentage, {2} = Number
-enchant_ornateBelt_desc=Your attacks deal {0} More Damage against target affected by {1}
+enchant_ornateBelt_desc=Your attacks deal {0} More Damage against targets affected by {1}
 ;enchant_ornateBelt_desc: {0} = Percentage, {1} = Taunt
 enchant_antiquityTunic_desc=When a Monster is slain gain {0} More Attack Speed and deal {1} More Damage for {2} Seconds
 ;enchant_antiquityTunic_desc: {0} = Percentage, {1} = Percentage, {2} = Number
@@ -7166,12 +7624,43 @@ enchant_stormBeacon_desc=Your Critical Strikes apply {0} and {1} to the target f
 ;enchant_stormBeacon_desc: {0} = Shock, {1} = Chill, {2} = Number
 enchant_ancientAegis_desc=Damage you take is reduced by the highest of your {0}, {1}, {2}, {3}, or {4} Resistance
 ;enchant_ancientAegis_desc: {0} = Damage Type, {1} = Damage Type, {2} = Damage Type, {3} = Damage Type, {4} = Damage Type
-enchant_hornedVisor_desc=Gain {0} More Thorns for {1} Seconds when you {2}, {3} or {4} an attack.
-;enchant_hornedVisor_desc: {0} = Percentage, {1} = Number, {2} = Block, {3} = Dodge, {4} = Evade
+enchant_hornedVisor_desc={0} is now also triggered when targeted by an Area Attack. When targeted by an Attack your {0} deals {1} More Damage
+;enchant_hornedVisor_desc: {0} = Thorns, {1} = Percentage
 enchant_stormCuffs_desc={0} effects applied by the wearer also reduce the targets Armour by {1}. This effect is increased by {2}
 ;enchant_stormCuffs_desc: {0} = Shock, {1} = Percentage, {2} = Attribute Name
 enchant_stormCrest_desc={0} effects applied by the wearer also cause the target to deal {1} Less Damage. This effect is increased by {2}
 ;enchant_stormCrest_desc: {0} = Shock, {1} = Percentage, {2} = Attribute Name
+enchant_vengefulBand_desc=Your {0} enchant deals {1} More Damage
+;enchant_vengefulBand_desc: {0} = Enchant Name, {1} = Percentage
+enchant_naturesHeart_desc=Your {0} have a {1} chance to use {2}
+;enchant_naturesHeart_desc: {0} = Default Attacks, {1} = Percentage, {2} = Skill Name
+enchant_expanse_desc=Can store {0} additional {1} and ignores all {2} restrictions
+;enchant_expanse_desc: {0} = Number, {1} = Enchants, {2} = Enchant
+enchant_luckyBond_desc=Your {0} effects are {1} more likely to occur
+;enchant_luckyBond_desc: {0} = Proc, {1} = Percentage
+enchant_unfetteredShroud_desc=Your Ailment Avoidance is equal to the highest of your {0}, {1}, {2}, {3}, or {4} avoidance. Grants {5} Ailment Avoidance
+;enchant_unfetteredShroud_desc: {0} = Bleed, {1} = Poison, {2} = Ignite, {3} = Shock, {4} = Chill, {5} = Percentage
+enchant_endbringer_desc=Gain {0} Double Damage but you can no longer deal Triple Damage
+;enchant_endbringer_desc: {0} = Percentage
+enchant_theLongHaul_desc=Gain {0} More Damage for each second of combat up to a maximum of {1}. This bonus resets on Mission Loop.
+;enchant_theLongHaul_desc: {0} = Percentage, {1} = Percentage
+hexBand_enchant_desc=Your attacks apply {0} to each target hit. All {1} applied by the wearer are {2} stronger.
+;hexBand_enchant_desc: {0} = Buff Name, {1} = Curses, {2} = Percentage
+enchant_eternalGuard_desc={0} chance on Critical Strike to reset the cooldown of the {1} Enchant.
+;enchant_eternalGuard_desc: {0} = Percentge, {1} = Enchant Name
+enchant_reinforcedProtectors_desc=The Damage Reduction from your {0} is applied {1} additional time at {2} effectiveness.
+;enchant_reinforcedProtectors_desc: {0} = Attribute Name, {1} = Number, {2} = Percentage
+enchant_glimmerImbue_name=Imbue
+enchant_glimmerImbue_desc=Your {0} and {1} now use the core damage types of your {2}. Core damage types are {3}, {4}, {5}, {6}, or {7}.
+;enchant_glimmerImbue_desc: {0} = Offensive Cooldowns, {1} = Faction Cooldowns, {2} = Default Attack, {3} = Physical, {4} = Fire, {5} = Cold, {6} = Lightning, {7} = Arcane
+amuletOfExpulsion_desc=When hitting a target with a {0}, if the target has outstanding DoT damage greater than their current HP and Barrier then all outstanding DoT damage is dealt instantly.
+;amuletOfExpulsion_desc: {0} = Default Attack
+alchemistsCharm_desc={0} Flask Effect. You now only gain the effect of your first {1} selected Flasks.
+;alchemistsCharm_desc: {0} = Percentage, {1} = Number
+enchant_spectralAdvantage_desc=Deal {0} More Damage to {1} targets.
+;enchant_spectralAdvantage_desc: {0} = Percentrage, {1} = Stunned
+enchant_ascensionStriders_desc=Grants {0} additional copy of the {1} bonus for your current {2}.
+;enchant_ascensionStriders_desc: {0} = Number, {1} = Ascendancy Relic, {2} = Ascendancy Class
 ;Donation Passives
 donationPassive_materialStorageI_name=Material Storage I
 donationPassive_materialStorage_desc=Material Storage cap is increased by {0}
@@ -7243,6 +7732,8 @@ glossary_randomSkillMasteryAttributes={0} Random Skill Mastery Attribute
 glossary_gemEnchants=Gem Enchants:
 glossary_randomBasicEnchants={0} Random Basic Enchants
 ;glossary_randomBasicEnchants: {0} = Number
+glossary_randomAscendancyEnchant={0} Random Glimmer Enchant
+;glossary_randonAscendancyEnchant: {0} = Number
 glossary_campaignMaps=Campaign Maps
 glossary_bonusMaps=Bonus Maps
 glossary_factionDungeons=Faction Dungeons
@@ -7260,7 +7751,7 @@ glossary_itemDrops=Item Drops:
 glossary_monsterHint=Slay this Monster to unlock more information
 glossary_damageRange=Damage Range:
 glossary_healthPoints=Health Points:
-glossary_armourPercentage=Armour Percentage:
+glossary_armourPercentage=Armour Value:
 glossary_experienceGranted=Experience Granted:
 glossary_defenceRating=Defence Rating:
 glossary_blockChance=Block Chance:
@@ -7325,10 +7816,12 @@ gameMechanics_missions_01=A {0} is an encounter between {1}-{2} Characters facin
 ;gameMechanics_missions_01: {0} = Mission, {1} = Number, {2} = Number
 gameMechanics_missions_02=Up to {0} {1} slots can be purchased allowing for multiple different dungeons to be run at the same time.
 ;gameMechanics_missions_02: {0} = Number, {1} = Mission
-gameMechanics_missions_03=Running a {0} will grant Expertise which can be used to purchase upgrades for the Dungeon being run. Expertise upgrades can increase the difficulty and also the rewards of the dungeon. Running a {1} that is lower level than the participants will reward reduced or even no Expertise.
+gameMechanics_missions_03=Running a Campaign or Bonus {0} will provide Expertise experience and Levels. Expertise Levels increase the rarity of Items found and the experience gained by slaying Monsters. A {1} that is lower level than the participants will provide reduces Expertise experience.
 ;gameMechanics_missions_03: {0} = Mission, {1} = Mission
-gameMechanics_missions_04=Successfully clearing multiple Boss floors in a {0} will grant a stacking buff that rewards additional higher quality loot until the party is defeated.
+gameMechanics_missions_04=Successfully clearing multiple Boss floors in a {0} will grant a stacking buff that rewards additional higher quality loot until the party is defeated or the {0} is restarted.
 ;gameMechanics_missions_04: {0} = Mission
+gameMechanics_missions_05=Completing a {0} for the first time will unlock a {0} Passive point. {0} Passives can be spent to increase the rewards and difficulty provided by each {0}.
+;gameMechanics_missions_05: {0} = Mission
 gameMechanics_monsters_01={0} occupy Missions and must be defeated in order to progress to the next floor.
 ;gameMechanics_monsters_01: {0} = Monsters
 gameMechanics_monsters_02=Level {0}+ {1} have a {2} base chance to spawn as {3} increasing their stats and rewards.
@@ -7364,6 +7857,7 @@ gameMechanics_combat_09={0} - The caster will take no damage from Attacks but De
 ;gameMechanics_combat_09: {0} = Suppress, {1} = Taunt
 gameMechanics_combat_10={0} - When {1}, Monsters are forced to attack the Character that applied the {0}. {0} cannot be applied if a longer duration {0} is already active on the target.
 ;gameMechanics_combat_10: {0} = Taunt, {1} = Taunted
+gameMechanics_combat_11=Reaching the Boss stage of a Mission will fully restore the HP and Barrier of all Characters and reset all Cooldowns.
 gameMechanics_scrapping_01={0} is a very important part of the game. {1} allows for the collection of Crafting Materials from spare items and equipment.
 ;gameMechanics_scrapping_01: {0} = Scrapping, {1} = Scrapping
 gameMechanics_scrapping_02=Items can be {0} by placing them into the Scrapper (once unlocked) or automatically depending on your Auto Scrap configuration (Unlockable).
@@ -7444,7 +7938,7 @@ gameMechanics_bounties_01={0} are a form of late game content that becomes avail
 ;gameMechanics_bounties_01: {0} = Bounties, {1} = Number
 gameMechanics_bounties_02=Once {0} are unlocked entering the {1} Menu will provide {2} different {3} to choose from. Selecting one of these {4} will cause it to enter your storage and the remaining {5} to be rerolled.
 ;gameMechanics_bounties_02: {0} = Bounties, {1} = Bounty, {2} = Number, {3} = Bounties, {4} = Bounties, {5} = Bounties
-gameMechanics_bounties_03=Each {0} represents a short Mission with a random objective and rewards. Slaying Monsters in {1} will not reward Experience or Loot, instead this will be rewarded upon successful completion. Restarting a {2} via character deaths or otherwise will result in it's objective progress being reset.
+gameMechanics_bounties_03=Each {0} represents a short Mission with a random objective and rewards. Slaying Monsters in {1} will not reward Experience or Loot, instead this will be rewarded upon successful completion. Restarting a {2} via character deaths or otherwise will result in its objective progress being reset.
 ;gameMechanics_bounties_03: {0} = Bounty, {1} = Bounties, {2} = Bounty
 gameMechanics_bounties_04=Multiple {0} can be stored at once and run at your discretion. When running a stored {1} you will have to opportunity to instruct your team to attempt all {2} in the storage queue allowing you to chain {3} back to back.
 ;gameMechanics_bounties_04: {0} = Bounties, {1} = Bounty, {2} = Bounties, {3} = Bounties
@@ -7493,8 +7987,8 @@ gameMechanics_damageTypes_03={0}: {1}, {2}, {3}, {4}, and {5}. These {6} are tie
 ;gameMechanics_damageTypes_03: {0} = Core Damage Types, {1} = Physical, {2} = Fire, {3} = Cold, {4} = Lightning, {5} = Arcane, {6} = Damage Types
 gameMechanics_damageTypes_04={0}: {1} attacks hit only 1 target while {2} attacks hit more than 1 target.
 ;gameMechanics_damageTypes_04: {0} = Target Damage Types, {1} = Direct Damage, {2} = Area Damage
-gameMechanics_damageTypes_06={0}: Effects that deal {0} inherit the {1} and damage bonuses of the Skill that triggered it.
-;gameMechanics_damageTypes_06: {0} = Skill Damage, {1} = Damage Types
+gameMechanics_damageTypes_06={0}: Effects that deal {0} inherit the {1} and damage bonuses of the Skill that triggered it. If the effect was not triggered by a Skill then the {1} and bonuses of the active {2} is used instead.
+;gameMechanics_damageTypes_06: {0} = Skill Damage, {1} = Damage Types, {2} = Default Attack
 gameMechanics_agonyMissions_01={0} are a form of endgame content that becomes available while progressing through the {1} system.
 ;gameMechanics_agonyMissions_01: {0} = Agony Missions, {1} = Bounty
 gameMechanics_agonyMissions_02=While running {0} you will face randomised Monster and Boss spawns augmented by various {1} that you have selected. The more {1} applied to a Mission the higher the {2}.
@@ -7561,8 +8055,8 @@ gameMechanics_alchemistsSash_06={0} - {1} Double Damage.
 ;gameMechanics_alchemistsSash_06: {0} = Flask Name, {1} = Percentage
 gameMechanics_alchemistsSash_07={0} - {1} Less Damage Taken.
 ;gameMechanics_alchemistsSash_07: {0} = Flask Name, {1} = Prcentage
-gameMechanics_gravedancer_01=Effects that trigger upon the application of {0}, {1}, and {2} will still be triggered by DoT's converted by {3}.
-;gameMechanics_gravedancer_01: {0} = Bleed, {1} = Poison, {2} = Ignite, {3} = Item Name
+gameMechanics_gravedancer_01=Effects that trigger upon the application of {0}, {1}, {2}, and {3} will still be triggered by DoT's converted by {4}.
+;gameMechanics_gravedancer_01: {0} = Bleed, {1} = Poison, {2} = Ignite, {3} = Disintegrate, {4} = Item Name
 ;Tutorial
 tutorial_show=Show Tutorials:
 tutorial_introduction_title=Introduction
@@ -7632,7 +8126,7 @@ tutorial_bountyPrompt_title=Bounties I
 tutorial_bountyPrompt_desc=You just unlocked {0}! To access the {1} Menu navigate to the {2} Menu and Click the {3} Button on the bottom of the page
 ;tutorial_bountyPrompt: {0} = Bounties, {1} = Bounty, {2} = Mission, {3} = Bounties
 tutorial_bountyIntroduction_title=Bounties II
-tutorial_bountyIntroduction_desc=From this Menu you will be able to select between one of 3 different {0}. Selecting a {1} will cause the other {2} to be rerolled. {3} Rewards can be viewed on the panel to the right. Restarting a {4} via character deaths or otherwise will result in it's objective progress being reset.
+tutorial_bountyIntroduction_desc=From this Menu you will be able to select between one of 3 different {0}. Selecting a {1} will cause the other {2} to be rerolled. {3} Rewards can be viewed on the panel to the right. Restarting a {4} via character deaths or otherwise will result in its objective progress being reset.
 ;tutorial_bountyIntroduction: {0} = Bounties, {1} = Bounty, {2} = Bounties, {3} = Bounty, {4} = Bounty
 tutorial_materialDonationPrompt_title=Material Donation I
 tutorial_materialDonationPrompt_desc=You just unlocked the ability to Donate Materials for {0}. This can be done from the {1}. To load the {2} press the {3} button above the Inventory.
@@ -7671,7 +8165,7 @@ tutorial_divineAugments_title=Divine Augments
 tutorial_divineAugments_desc=You just unlocked your first {0} slot! {1} grant your Characters additional {2} powers and can be allocated from the {3}.
 ;tutorial_divienAugments_desc: {0} = Divine Augment, {1} = Divine Augments, {2} = Divine, {3} = Equipment Menu
 tutorial_endlessIntroduction_title=Endless
-tutorial_endlessIntroduction_desc=You just unlocked {0} Missions!. To access the {1} Menu navigate to the {2} and click the {1} button on the bottom of the page.
+tutorial_endlessIntroduction_desc=You just unlocked {0} Missions! To access the {1} Menu navigate to the {2} and click the {1} button on the bottom of the page.
 ;tutorial_endlessIntroduction_desc: {0} = Endless Mode, {1} = Endless, {2} = Mission
 tutorial_fatedAugments_title=Fated Augments
 tutorial_fatedAugments_desc=You just unlocked your first {0}! {1} provide powerful bonuses to your Characters that grow in strength as you clear {2} Missions. {1} can be allocated from the {3}.
@@ -7679,6 +8173,9 @@ tutorial_fatedAugments_desc=You just unlocked your first {0}! {1} provide powerf
 tutorial_autoScapper_title=Auto Scrapper
 tutorial_autoScrapper_desc=You just unlocked the ability to Auto Scrap {0} Items. You can change your Auto Scrap settings from the {1}.
 ;tutorial_autoScrapper_desc: {0} = Uncommon, {1} = Scrapper
+tutorial_idols_title=Mission Idols
+tutorial_idols_desc=You just unlocked {0}. {0} can be applied when preparing a Mission. {1} can modify the difficulty of a Mission while {2} can modify the rewards granted.
+;tutorial_idols_desc: {0} = Mission Idols, {1} = Combat Idols, {2} = Reward Idols
 ;Updates
 updateNotice_title=Update Notice
 updateWarning_skillMasteryReset=Due to the latest update all Skill Passives have been reset and all Skill Mastery Levels have been reduced to 10.
@@ -7688,22 +8185,24 @@ updateWarning_ascendancyRework_title=Ascendancy Rework
 updateWarning_ascendancyRework_desc={0} Cooldowns have been replaced with new Bonus effects. Each {0} Class has a new selection of Passives to choose from.
 ;updateWarning_ascendancyRework_desc: {0} = Ascendancy
 ;Map Passives
+mapPassive_loadoutName=Passive Loadout {0}
+;mapPassive_loadoutName: {0} = Number
 mapPassive_expertiseLevel=Expertise Level {0}
 ;mapPassive_expertiseLevel: {0} = Number
 mapPassive_01_name=A Greater Threat
-mapPassive_01_desc=Reduce the number of stages required to find the mission boss by {0}
+mapPassive_01_desc=Reduce the number of stages required to find the mission Boss by {0}. The number of stages cannot be reduced to below {1}
 ;mapPassive_01_desc: {0} = Number
 mapPassive_02_name=Inspired Learning
-mapPassive_02_desc=Monsters on this mission provide {0} {1}
+mapPassive_02_desc=Monsters provide {0} {1}
 ;mapPassive_02_desc: {0} = Percentage, {1} = Attribute Name
 mapPassive_03_name=Magic Nullification
-mapPassive_03_desc={0} Monsters cannot spawn on this mission
+mapPassive_03_desc={0} Monsters cannot spawn
 ;mapPassive_03_desc: {0} = Monster Type
 mapPassive_04_name=Rare Nullification
 mapPassive_05_name=Nemesis Nullification
 mapPassive_06_name=Empowered Nullification
 mapPassive_07_name=Magic Amplification
-mapPassive_07_desc={0} chance to find {1} Monsters on this mission
+mapPassive_07_desc={0} chance to find {1} Monsters
 ;mapPassive_07_desc: {0} = Percentage, {1} = Monster Type
 mapPassive_08_name=Rare Amplification
 mapPassive_09_name=Nemesis Amplification
@@ -7711,31 +8210,31 @@ mapPassive_10_name=Empowered Amplification
 mapPassive_11_name=Unbridled Prosperity
 mapPassive_12_name=Abandoned Wealth
 mapPassive_13_name=Immovable Object
-mapPassive_13_desc=Monsters on this mission have {0} More Health and provide {1} {2}
+mapPassive_13_desc=Monsters on have {0} More Health and provide {1} {2}
 ;mapPassive_13_desc: {0} = Percentage, {1} = Percentage, {2} = Attribute Name
 mapPassive_14_name=Unstoppable Force
-mapPassive_14_desc=Monsters on this mission deal {0} More Damage and provide {1} {2}
+mapPassive_14_desc=Monsters deal {0} More Damage and provide {1} {2}
 ;mapPassive_14_desc: {0} = Percentage, {1} = Percentage, {2} = Attribute Name
 mapPassive_15_name=Just Rewards
-mapPassive_15_desc=Boss Reward Chests have a {0} chance to be {1} quality or better. Bosses have {2} More Health and deal {3} More Damage.
-;mapPassive_15_desc: {0} = Percentage, {1} = Rarity, {2} = Percentage, {3} = Percentage
+mapPassive_15_desc=Boss Reward Chests have a {0} chance to gain {1} Luck, causing them to be {2} quality or better. Bosses have {3} More Health and deal {4} More Damage.
+;mapPassive_15_desc: {0} = Percentage, {1} = Percentage, {2} = Rarity, {3} = Percentage, {4} = Percentage
 mapPassive_16_name=Double Trouble
 mapPassive_16_desc=Boss stages have a {0} chance to spawn {1} additional boss
 ;mapPassive_16_desc: {0} = Percentage, {1} = Number
 mapPassive_17_name=Treasure Nullification
-mapPassive_17_desc=The {0} cannot spawn on this mission
+mapPassive_17_desc=The {0} cannot spawn
 ;mapPassive_17_desc: {0} = Monster Name
 mapPassive_18_name=Treasure Amplification
-mapPassive_18_desc={0} chance to find the {1} on this mission
+mapPassive_18_desc={0} chance to find the {1}
 ;mapPassive_18_desc: {0} = Percentage, {1} = Monster Name
 mapPassive_19_name=Prosperity
-mapPassive_19_desc= Monsters on this mission provide {0} {1}
+mapPassive_19_desc= Monsters provide {0} {1}
 ;mapPassive_19_desc: {0} = Percentage, {1} = Attribute Name
 mapPassive_20_name=Divine Fortitude
-mapPassive_20_desc=Monsters on this mission have {0} More Health and grant a bonus {1} chance to drop a {2}
+mapPassive_20_desc=Bosses have {0} More Health and grant a bonus {1} chance to drop a {2}
 ;mapPassive_20_desc: {0} = Percentage, {1} = Percentage, {2} = Divine Item
 mapPassive_21_name=Divine Strength
-mapPassive_21_desc=Monsters on this mission deal {0} More Damage and grant a bonus {1} chance to drop a {2}
+mapPassive_21_desc=Bosses deal {0} More Damage and grant a bonus {1} chance to drop a {2}
 ;mapPassive_21_desc: {0} = Percentage, {1} = Percentage, {2} = Divine Item
 mapPassive_22_name=Powerful Gems
 mapPassive_22_desc=Bosses on this mission grant a bonus {0} chance to drop a {1} or {2}
@@ -7743,6 +8242,49 @@ mapPassive_22_desc=Bosses on this mission grant a bonus {0} chance to drop a {1}
 mapPassive_23_name=Masterful Gems
 mapPassive_23_desc=Bosses on this mission have a bonus {0} chance to drop a {1}
 ;mapPassive_23_desc: {0} = Percentage, {1} = Item Name
+mapPassive_divineBonus_desc=Monsters have a bonus {0} chance to drop a {1}
+mapPassive_divineBonus_desc: {0} = Percentage, {1} = Divine Item
+mapPassive_lostSupplies_name=Lost Supplies
+mapPassive_lostSupplies_desc={0} chance when slaying a Monster to receive a Reward Chest for the current Mission
+;mapPassive_lostSupplies_desc: {0} = Percentage
+mapPassive_surplusRewards_name=Surplus Rewards
+mapPassive_qualitySockets_name=Quality Sockets
+mapPassive_regenerativeAlchemy_name=Regenerative Alchemy
+mapPassive_regenerativeAlchemy_desc={0} chance when slaying a Boss to gain a charge for each active Flask
+;mapPassive_regenerativeAlchemy_desc: {0} = Percentage
+mapPassive_freshHarvest_name=Fresh Harvest
+mapPassive_freshHarvest_desc={0} chance when slaying a Boss to trigger an additional Profession Harvest
+;mapPassive_freshHarvest_desc: {0} = Percentage
+mapPassive_fortunateEnchanter_name=Fortunate Enchanter
+mapPassive_fortunateEnchanter_desc=Enchant Scrolls are {0} More likely to drop from Bosses
+;mapPassive_fortunateEnchanter_desc: {0} = Percentage
+mapPassive_futility_name=Futility
+mapPassive_futility_desc=The following Passives now also affect {0} and {1} Missions: {2}, {3}, {4}, {5}, and {6}
+;mapPassive_futility_desc: {0} = Raid, {1} = Endless, {2 - 6} = Passive Name
+mapPassive_roamingThreat_name=Roaming Threat
+mapPassive_roamingThreat_desc={0} chance when reaching the Boss stage to additionally summon a Boss from another Mission. Summoned Bosses are more likely to be from the target of the active Basic Hunt.
+;mapPassive_roamingThreat_desc: {0} = Percentage
+mapPassive_relicHunter_name=Relic Hunter
+mapPassive_gemHunter_name=Gem Hunter
+mapPassive_gemHunter_desc=Level {0}+ Monsters have a {1} chance when slain to drop a {2}
+;mapPassive_gemHunter_desc: {0} = Number, {1} = Percentage, {2} = Fine Gem
+mapPassive_diamondCollector_name=Diamond Collector
+mapPassive_diamondCollector_desc=When obtaining a {0} from slaying a Boss there is a {1} chance to duplicate it
+;mapPassive_diamondCollector_desc: {0} = Diamond, {1} = Percentage
+mapPassive_isolation_name={0} Isolation
+;mapPassive_isolation_name: {0} = Damage Type
+mapPassive_isolation_desc=Random {0} Monster spawns will always be {1}
+;mapPassive_isolation_desc: {0} = Empowered {1} = Damage Type
+mapPassive_challenger_name={0} Challenger
+;mapPassive_challenger_name: {0} = Difficulty Level
+mapPassive_challenger_desc=Raises the difficulty of Level 150 {0} and {1} to {2}.
+;mapPassive_challenger_desc: {0} = Campaign, {1} = Bonus, {2} = Difficulty
+mapPassive_challenge_boss=Bosses will now drop {0}
+;mapPassive_challenge_boss: {0} = Materials
+mapPassive_challenge_factionBoss=Bosses will now drop random {0} Materials
+;mapPassive_challenge_factionBoss: {0} = Faction
+mapPassive_challenge_mythicBoss=Bosses can now drop {0} Enchant Scrolls
+;mapPassive_challenge_mythicBoss: {0} = Mythic
 ;Recipes
 recipe_reroll_name=Reroll Attributes
 recipe_reroll_desc=Rerolls the attributes of an item.
@@ -7794,7 +8336,8 @@ recipe_lockAll_success=Successfully locked all Attributes!
 recipe_unlockAll=Unlock all Attributes:
 recipe_unlockAll_success=Successfully unlocked all Attributes!
 recipe_upgrade_name=Upgrade Attributes
-recipe_upgrade_desc=Upgrade an Attribute to increase it's rank
+recipe_upgrade_desc=Upgrade an Attribute to increase its rank
+recipe_upgrade_bulkDesc=Max the Attribute ranks of all currently equipped Items.
 recipe_upgrade_upgradesSuccess=Attributes Upgrades!
 recipe_upgrade_upgradeSuccess=Successfully Upgraded {0} to Rank {1}
 ;recipe_upgrade_upgradeSuccess: {0} = Attribute Name, {1} = Number
@@ -7804,6 +8347,7 @@ recipe_maxAttributeRank=Max Attribute Rank:
 recipe_upgradeAllAttributes=Upgrade All Attributes:
 recipe_addSockets_name=Add Sockets
 recipe_addSockets_desc=Adds a Socket to an item
+recipe_addSockets_bulkDesc=Add the max number of Sockets to all currently equipped Items.
 recipe_addSockets_socketsAdded=Successfully added {0} Sockets to {1}
 ;recipe_addSockets_socketsAdded: {0} = Number, {1} = Item Name
 recipe_addSockets_socketAdded=Successfully added a Socket to {0}
@@ -7840,6 +8384,7 @@ recipe_alreadyNemesis=The Item is already {0}
 recipe_nemesis_scrapperFull=The Scrapper is Full
 recipe_paragon_name=Add Paragon Levels
 recipe_paragon_desc=Add Paragon Levels to an Item, raising the maximum number of Attribute Ranks available.
+recipe_paragon_bulkDesc=Add Paragon Levels to all currently equipped Items.
 recipe_paragon_success=Successfully upgraded the Item to {0} {1}
 ;recipe_paragon_success: {0} = Paragon, {1} = Number
 recipe_paragon_cannotLevel=Cannot raise the Paragon Level of this Item
@@ -7880,6 +8425,7 @@ recipe_scroll_title=Recipe: Enchant - {0}
 recipe_scroll_learn=Learn Recipe
 recipe_reinforce_name=Reinforce Equipment
 recipe_reinforce_desc=Add Reinforcement Levels to an Item, increasing the potency of Weapon Damage and base Defensive stats.
+recipe_reinforce_bulkDesc=Add Reinforcement Levels to all currently equipped Items.
 recipe_reinforce_cannotReinforce=Cannot Reinforce this Item Type
 recipe_reinforce_cannotLevel=Cannot raise the Reinforcement Level of this Item
 recipe_reinforce_maxReinforce=Max Reinforcement Level:
@@ -7916,8 +8462,8 @@ recipe_imbueItem_confirmation=Warning: This action will destroy {0}. All modific
 recipe_imbueItem_sacrificeTitle=Item to Sacrifice:
 recipe_sacrificeEquipped_warning=Equipped Items cannot be Sacrificed!
 recipe_infuseItem_name=Infuse Equipment
-recipe_infuseItem_desc=Modify the Attribute Distribution of an Item using Imbuement charges. Imbuement charges can be gained by Scrapping {0} and {1} Items at Item Level {2}.
-;recipe_infuseItem_desc: {0} = Rarity, {1} = Rarity, {2} = Number
+recipe_infuseItem_desc=Modify the Attribute Distribution of an Item using Imbuement charges. Imbuement charges can be gained by Scrapping Item Level {0} Equipment at {1} Rarity or better.
+;recipe_infuseItem_desc: {0} = Number, {1} = Rarity
 recipe_infuseItem_charges=Imbuement charges remaining: {0}
 ;recipe_infuseItem_charges: {0} = Number
 recipe_infuseItem_rarityWarning=Only {0} or {1} Items can be Infused.
@@ -7961,6 +8507,7 @@ recipe_imprint_noCompatible=There are no selected Attributes compatible with thi
 recipe_imprint_success=Successfully imprinted the compatible Attributes.
 recipe_blessEquipment_name=Bless Equipment
 recipe_blessEquipment_desc=Bless the Equipment increasing the potency of the Bonus Attribute by 25% for each Blessing used.
+recipe_blessEquipment_bulkDesc=Add Blessings to all currently equipped Items.
 recipe_blessEquipment_divineItemWarning={0} Items cannot be Blessed.
 ;recipe_blessEquipment_divineItemWarning: {0} = Rarity
 recipe_blessEquipment_attributeWarning=The Equipment has no Bonus Attributes to Bless!
@@ -7971,6 +8518,7 @@ recipe_blessEquipment_maxBlessing=This Item cannot be Blessed any further.
 recipe_nemesisOverload_name=Nemesis Overload
 recipe_nemesisOverload_desc=Converts all Attributes to {0} at the maximum rank.
 ;recipe_nemesisOverload_desc: {0} = Nemesis
+recipe_nemesisOverload_bulkDesc=Apply Nemesis Overload to all currently equipped Items.
 recipe_nemesisOverload_warning=This Item has already been Overloaded.
 recipe_nemesisOverload_success=Successfully performed the {0} Overload!
 ;recipe_nemesisOverload_success: {0} = Nemesis
@@ -7978,6 +8526,10 @@ recipe_paragonReinforcementBlessing_name=Paragon, Reinforcement, and Blessing
 recipe_paragonReinforcementBlessing_desc=Upgrade the Paragon Level, Reinforcement Level and Blessing of an Item to max.
 recipe_paragonReinforcementBlessing_success=Successfully upgraded {0}!
 ;recipe_paragonReinforcementBlessing_success: {0} = Item Name
+recipe_bulk_warning=No upgrades available for the currently equipped Items.
+recipe_duplicateEquipment_name=Duplicate Equipment
+recipe_duplicateEquipment_desc=Duplicate an Item, including all Upgrades and Enchants. Diamond cost is reduced if the Item base has been fully researched.
+recipe_duplicateSuccess=Item successfully duplicated!
 ;Menu
 menu_loadGame=Load Game
 menu_newGame=New Game
@@ -8056,7 +8608,6 @@ menu_cancel=Cancel
 menu_restartMission=Restart Mission
 menu_endMission=End Mission
 menu_requestPause=Request Pause
-menu_damageMeter=Damage Meter
 menu_emptyMissionSlot=Empty Mission Slot
 menu_buyMissionSlot=Buy Mission Slot
 menu_notEnoughCurrencyRequired=You do not have the {0} required.
@@ -8113,6 +8664,10 @@ menu_chargesRemaining=Charges Remaining {0} / {1}
 ;menu_charagesRemaining: {0} = Number, {1} = Number
 menu_addSlots_title=Add Slots
 menu_addSlots_desc=Purchase additional slots for this inventory.
+menu_expandBag_title=Expand Contents
+menu_expandBag_desc=Expand the contents of this inventory.
+menu_collapseBag_title=Collapse Contents
+menu_collapseBag_desc=Collapse the contents of this inventory.
 menu_scrapContents_title=Scrap Contents
 menu_scrapContents_desc=Add the contents of this inventory bag to the Scrapper.
 menu_scrapContents_confirmation=Are you sure you want to add the contents of this bag to the Scrapper?
@@ -8236,13 +8791,15 @@ menu_currencyRewards=Currency Rewards:
 menu_itemRewards=Item Rewards:
 menu_randomBountyItemRewards={0}-{1} Special Items
 ;menu_randomBountyItemRewards: {0} = Number, {1} = Number
+menu_rarityBountyItemRewards={0} {1} Special Items
+;menu_rarityBountyItemRewards: {0} = Number, {1} = Rarity
 menu_fadeItemsBelow=Fade Items below Paragon Level:
 menu_materialRewards=Material Rewards:
-menu_materialRewards_desc=Material Rewards are contained within the Mission Reward Chest
+menu_materialRewards_desc=Listed Material Rewards are contained within the Mission Reward Chest
 menu_endgameCraftingMaterials=Endgame Crafting Materials
 menu_expertiseLevel=Map Expertise Level {0}
 ;menu_expertiseLevel: {0} = Number
-menu_unspentPoints=Unspent Points {0}
+menu_unspentPoints=Unspent Points: {0}
 ;menu_unspentPoints: {0} = Number
 menu_resetExpertise_confirmation=Are you sure you want to reset all Expertise points?
 menu_missionHighlighted=Mission ({0})
@@ -8418,6 +8975,7 @@ menu_loadoutUpgradeRequired=You must purchase additional {0} Ranks in order to u
 ;menu_loadoutUpgradeRequired: {0} = Upgrade Name
 menu_loadoutSelectCharacter=You must have at least one Character selected in order to save a Team.
 menu_loadoutSelectFlask=You must have at least one Flask selected in order to save a Flask group.
+menu_loadoutSelectIdol=You must have at least one Idol selected in order to save an Idol Group.
 menu_loadoutReplace=There is already an existing {0} in this slot. Would you like to replace it?
 ;menu_loadoutReplace: {0} = Team Name
 menu_loadoutCharacterEngaged=One or more Characters are already engaged in a Mission. Would you like to recall them?
@@ -8473,7 +9031,6 @@ menu_ascendancyChallenge_generic=Complete any Mission at Level Scale {0}
 menu_ascendancyLevel_text=Ascendancy Level
 menu_ascendancyChallengeLevelReward={0} Max {1} (Current: {2})
 ;menu_ascendancyChallengeLevelReward: {0} = Number, {1} = Ascendancy Level, {2} = Number
-menu_damageMeter=Damage Meter
 menu_showDPS=Show DPS:
 menu_showOverkillDamage=Show Overkill:
 menu_combatTime=Combat Time:
@@ -8483,7 +9040,7 @@ menu_totalDamagePerSecond=Total Damage per Second:
 menu_totalDamageDealt=Total Damage Dealt:
 menu_totalHealingPerSecond=Total Healing per Second:
 menu_totalHealingDone=Total Healing Done:
-menu_resetAllDamageMeters=Are you sure you want to reset all Damage Meters?
+menu_resetAllDamageMeters=Are you sure you want to reset all Damage Logs?
 menu_deathLog=Death Log
 menu_TotalDamageTaken=Total Damage Taken:
 menu_damageTakenInLast=Recent Damage Taken by: {0}
@@ -8539,6 +9096,8 @@ menu_comparisonHelpText=Hold Ctrl for Comparison
 menu_removeFromInventory=Right Click to remove from Inventory
 menu_enchantRecipeScroll_desc=Teaches how to Craft the Enchant: {0}
 ;menu_enchantRecipeScroll_desc: {0} = Enchant Name
+menu_enchantMythicScroll_desc=Upgrades the {0} Enchant to {1} quality
+;menu_enchantMythicScroll_desc: {0} = Enchant Name, {1} = Mythic
 menu_enchantRecipeScroll_learn=Right Click to learn
 menu_chest_open=Right Click to Open
 menu_chest_options=Ctrl + Right Click for more options
@@ -8602,8 +9161,12 @@ menu_rewardChestRarity=Reward Chest Rarity: {0}+
 ;menu_rewardChestRarity: {0} = Rarity
 menu_soulToolChance=Soul Tool Reward Chance: {0}
 ;menu_soulToolChance: {0} = Percentage
-menu_upgradeKitAmount=Reinforcement Material Amount: {0}
+menu_upgradeKitAmount=Obsidian Material Amount: {0}
 ;menu_upgradeKitAmount: {0} = Number
+menu_pristineMaterialAmount={0} Amount: {1}
+;menu_pristineMaterialAmount: {0} = Material Name, {1} = Number
+menu_pristineItemChance={0} Item Chance: {1}
+;menu_pristineItemChance: {0} = Rarity, {1} = Percentage
 menu_enterMissionName=Enter a name for the Mission
 menu_missionNamePlaceholder=Mission Name...
 menu_clearMission_confirmation=Are you sure you want to remove all Modifiers from this Mission?
@@ -8616,6 +9179,8 @@ menu_missionMenu=Mission Menu
 menu_infuseMission_title=Infuse Mission:
 menu_infuseMission_desc=Infusion grants an additional Boss Chest per Boss slain at the cost of {0}
 ;menu_infuseMission_desc: {0} = Currency Cost
+menu_pristineInfusion_desc=Infusion grants {0} More {1} Material and Item drops upon completion at the cost of {2}.
+;menu_pristineInfusion_desc: {0} = Percentage, {1} = Rarity, {2} = Currency Cost
 menu_agonyNoModifiers=You must select at least 1 Modifier in order to run an Agony Mission.
 menu_maxAgonyLevel=Max Agony Level: {0}
 ;menu_maxAgonyLevel: {0} = Number
@@ -8654,6 +9219,7 @@ menu_targetShocked=Target Shocked
 menu_targetBleeding=Target Bleeding
 menu_targetPoisoned=Target Poisoned
 menu_targetIgnited=Target Ignited
+menu_stunnableTargets=Stunnable Targets
 menu_target=Target:
 menu_skill=Skill:
 menu_autoCastWhen=Auto Cast When:
@@ -8691,7 +9257,7 @@ menu_exitGemStorage=Exit Storage
 menu_gemsAndRelics=Gems & Relics
 menu_sortGems=Sort Gems
 menu_sortItems=Sort Items
-menu_divineStorage=Divine Storage
+menu_divineStorage=Equipment Storage
 menu_divineStorage_desc=Divine Storage can contain up to {0} copies of each {1}.
 ;menu_divineStorage_desc: {0} = Number, {1} = Item Type
 menu_selectAllFilters=Select All Filters
@@ -8728,13 +9294,21 @@ menu_uniqueItem_congratulations=Congratulations! You just unlocked the {0} Uniqu
 menu_uniqueItem_info=Unique Items can be found in the {0} which can be accessed from the Inventory Menu.
 menu_uniqueItem_unlockHint=Complete the {0} Raid to unlock this item.
 ;menu_uniqueItem_unlockHint: {0} = Raid Name
+menu_fatedAugmentUnlock=Fated Augment Unlock
+menu_fatedAugment_congratulation=Congratulation! You just unlock the {0} Augment.
+;menu_fatedAugment_congratulation: {0} = Augment Name
+menu_fatedAugment_info={0} can be equipped from the Character Equipment panel and will gain levels and additional upgrades as you complete {1} Missions.
+;menu_fatedAugment_info: {0} = Fated Augments, {1} = Endless Missions
 menu_upgrade=Upgrade
 menu_normalUpgrades=Normal Upgrades
 menu_heroicUpgrades=Heroic Upgrades
+menu_mythicUpgrades=Mythic Upgrades
 menu_uniqueItem_maxUpgrade={0} has reached the max upgrade level.
 ;menu_uniqueItem_maxUpgrade: {0} = Item Name
 menu_uniqueItem_nextUpgrade={0} requires more experience to unlock the next upgrade level.
 ;menu_uniqueItem_nextUpgrade: {0} = Item Name
+menu_uniqueItem_mythicUpgrade=Complete {0} on {1} difficulty to upgrade the power of {2} and unlock an additional passive point.
+;menu_uniqueItem_mythicUpgrade: {0} = Map Name, {1} = Difficulty NAme, {3} = Item Name
 menu_upgradePointsAvailable=Upgrade Points Available: {0}
 ;menu_upgradePointsAvailable: {0} = Number
 menu_uniqueItem_insufficientMaterials={0} required more Materials to Upgrade to Level {1}
@@ -8835,8 +9409,8 @@ menu_taskAgonyMission=Complete an {0} at Agony Level {1} or higher.
 ;menu_taskAgonyMission: {0} = Agony Mission, {1} = Number
 menu_taskFactionMission=Complete a {0} at Tier {1} or higher.
 ;menu_taskFactionMission: {0} = Faction Dungeon, {1} = Number
-menu_taskRaidMission=Complete the {0} Raid.
-;menu_taskRaidMission: {0} = Raid Name
+menu_taskRaidMission=Complete the {0} Raid on {1} difficulty or higher.
+;menu_taskRaidMission: {0} = Raid Name, {1} = Raid Difficulty
 menu_buildUpgrade=Upgrade the {0} to {1}.
 ;menu_buildUpgrade: {0} = Upgrade Name, {1} = Number
 menu_unlockHint=Unlock Hint:
@@ -8871,7 +9445,7 @@ menu_advancedHuntUnlock=Build the {0} {1} to unlock this Hunt slot
 menu_basicHunt_desc=Basic Hunts require you to complete Campaign or Bonus Missions.
 menu_advancedHunt_desc=Advanced Hunts require you to complete Bounty or Agony Missions.
 menu_expertHunt_desc=Expert Hunts require you to complete Faction Dungeons or Raids.
-menu_huntMission_desc=Complete the {0} Mission at level scale {1} or higher.
+menu_huntMission_desc=Defeat the {0} Boss at level scale {1} or higher.
 ;menu_huntMission_desc: {0} = Mission Name, {1} = Number
 menu_huntBounty_desc=Complete {0} at Infamy Level {1} or higher.
 ;menu_huntBounty_desc: {0} = Bounties, {1} = Number
@@ -8894,6 +9468,8 @@ menu_refillAllFlasks=Refill all Flasks
 menu_currentAugment=Current Augment:
 menu_selectAugment=Left Click to select an Augment
 menu_removeAugment=Right Click to remove Augment
+menu_viewAugemtInfoLeft=Ctrl + Left Click to view the Upgrade info
+menu_viewAugmentInfoRight=Right Click to view the Upgrade info
 menu_bountyAugmentUnlock=Unlock by completing a {0} at Infamy Level {1}.
 ;menu_bountyAugmentUnlock: {0} = Bounty, {1} = Number
 menu_agonyAugmentUnlock=Unlock by completing an {0} at Agony Level {1}.
@@ -8982,8 +9558,8 @@ menu_specialItemHint={0} can only drop from specific Monsters or Missions and ca
 menu_autoScrapWarning=The current settings would Auto Scrap all Items in this category.
 menu_allDefaultItems=All Default Items
 menu_allSpecialItems=All Special Items
-menu_heroicRaidUnlockWarning=The {0} Raid must be completed on Normal difficulty to unlock Heroic difficulty.
-;menu_heroicRaidUnlockWarning: {0} = Raid Name
+menu_heroicRaidUnlockWarning=The {0} Raid must be completed on {1} difficulty to unlock {2} difficulty.
+;menu_heroicRaidUnlockWarning: {0} = Raid Name, {1} = Raid Difficulty, {2} = Raid Difficulty
 menu_overloadCoreChance=Overload Core Chance: {0}
 ;menu_overloadCoreChance: {0} = Percentage
 menu_standardRaids=Standard Raids
@@ -8995,3 +9571,64 @@ menu_baseStatComparison=Hold Alt to compare base stats
 menu_victories=Victories
 menu_defeats=Defeats
 menu_maxItemRarity=Max Item Rarity:
+menu_emptyFlaskSlot=Empty Flask Slot
+menu_selectAFlask=Left Click to select a Flask
+menu_spawnChance={0} spawn chance: {1}
+;menu_spawnChance: {0} = Name, {1} = Percentage
+menu_autoUseEnchantScrolls=Auto Use Enchant Scrolls:
+menu_bulkCrafting=Bulk Crafting:
+menu_proc=Proc
+menu_unequipped=Unequipped
+menu_equippedBy=Equipped by: {0}
+;menu_equippedBy: {0} = Name
+menu_unbound=Unbound
+menu_menuKeybinds=Menu Keybinds:
+menu_InventoryKeybings=Inventory Keybinds:
+menu_loadMenu=Load {0}
+menu_loadMenu: {0} = Menu Name
+menu_selectBag=Select Bag {0}
+;menu_selectBag: {0} = Number
+menu_overrideFlasks=Override Character Flasks:
+menu_replaceEmptyFlasks=Ignore Empty Slots:
+menu_flaskBonuses=Flask Bonuses
+menu_experienceGainInfo=Gain experience by completing {0}.
+;menu_experienceGainInfo: {0} = Mission Name
+menu_augmentUnlockHint=Unlock this Augment by completing {0}.
+;menu_augmentUnlockHint: {0} = Mission Name
+menu_augmentRaidUnlockHint=Unlock this Augment by completing the {0} Raid on {1} difficulty.
+;menu_augmentRaidUnlockHint: {0} = Mission Name, {1} = Mission Difficulty
+menu_paragonReinforcementLevel=Max Paragon / Reinforcement Level
+menu_useMaxLevel=Use Max Level:
+menu_mythicDifficulty=Mythic
+menu_scrapAllContents=Scrap All Contents
+menu_scrapAllContents_confirmation=Warning: This will Scrap the contents of {0}. Are you sure you wish to proceed?
+;menu_scrapAllContents_confirmation: {0} = Item Name
+menu_mythicBounty=Mythic Bounty
+menu_mythicAgony=Mythic Agony Mission
+menu_mythicFactionFrenzy=Mythic Faction Frenzy
+menu_mythicDifficultyHint=This Task can only be completed on {0} difficulty.
+menu_showExecuteDamage=Show Execute Damage:
+menu_skillType=Skill Type:
+menu_pristineItems=Pristine Items
+menu_maxCopies=Max Item Copies Limit:
+menu_noLimit=No Limit
+menu_searchItems=Search Items...
+menu_showUndiscovered=Show Undiscovered:
+menu_itemResearch=Item Research
+menu_research=Research
+menu_replication=Replication
+menu_researchProgress=Research Progress:
+menu_replicateItem=Replicate Item
+menu_replicationCost=Replication Cost:
+menu_researchReward=Research Reward:
+menu_beginReplication=Select a Research Item to begin replication
+menu_researchHelp_01=Research is granted by looting or Auto Scrapping.
+menu_researchHelp_02=Items must be Item Level {0} to grant research.
+;menu_researchHelp_02: {0} = Number
+menu_expertiseRewards=Expertise Rewards:
+menu_collapseAll=Collapse All
+menu_passivesTitle=Passives
+menu_unlockedPoints=Unlocked Points: {0}
+;menu_unlockedPoints: {0} = Number
+menu_mythicMissions=Mythic Missions
+menu_mythicObtained=Mythic Obtained:
